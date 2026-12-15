@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-addressing-conformance",
+    "description": "The PHP oracle for laravel-rust-addressing's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "galahad/laravel-addressing": "4.0.0"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
