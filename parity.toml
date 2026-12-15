@@ -28,7 +28,7 @@ count = 255
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-15
 
 # =========================================================================
@@ -325,65 +325,127 @@ tests = [
 [[ability]]
 id = "laravel.country"
 upstream = "Addressing::country($code, $locale) and countryOrFail(): case-insensitive country lookup"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::addressing_country_lookups_match_php_fixtures",
+    "conformance/fixtures/laravel.json#laravel:country:be-lower",
+    "conformance/fixtures/laravel.json#laravel:country-or-fail:unknown-xx",
+]
 
 [[ability]]
 id = "laravel.countries"
 upstream = "Addressing::countries($locale) and CountryCollection::toSelectArray(): localised country collection"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::addressing_country_lookups_match_php_fixtures",
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::provider_resolves_facade_and_preserves_locale_order_in_json",
+    "conformance/fixtures/laravel.json#laravel:route:countries",
+]
 
 [[ability]]
 id = "laravel.country-lookup"
 upstream = "Addressing::countryByName($name) and findCountry($input): case-insensitive lookup by name or code"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::addressing_country_lookups_match_php_fixtures",
+    "conformance/fixtures/laravel.json#laravel:country-by-name:belgium-ci",
+    "conformance/fixtures/laravel.json#laravel:find-country:by-name",
+]
 
 [[ability]]
 id = "laravel.country-entity"
 upstream = "Country entity helpers: addressFormat, administrativeAreas, administrativeArea(OrFail/ByName), findAdministrativeArea, labels and is()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::country_and_subdivision_entities_match_php_fixtures",
+    "conformance/fixtures/laravel.json#laravel:country-entity:is",
+    "conformance/fixtures/laravel.json#laravel:admin-area-or-fail:us-xx",
+    "conformance/fixtures/laravel.json#laravel:select-array:us-states",
+]
 
 [[ability]]
 id = "laravel.subdivision-entity"
 upstream = "Subdivision/AdministrativeArea helpers: country, parent, postalCodePattern fallback, locale fallback, children, is() and toSelectArray()"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::country_and_subdivision_entities_match_php_fixtures",
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::subdivision_hierarchy_and_fallbacks",
+    "conformance/fixtures/laravel.json#laravel:admin-area:us-pa",
+]
 
 [[ability]]
 id = "laravel.rule.country"
 upstream = "Validation rules: country, country_code, country_name"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::country_validation_rules_match_php_fixtures",
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::typed_laravel_input_applies_all_seven_rules",
+    "conformance/fixtures/laravel.json#laravel:rule:country-code-valid-be",
+    "conformance/fixtures/laravel.json#laravel:rule:country-loose-name",
+]
 
 [[ability]]
 id = "laravel.rule.administrative-area"
 upstream = "Validation rules: administrative_area, administrative_area_code, administrative_area_name"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::administrative_area_validation_rules_match_php_fixtures",
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::typed_laravel_input_applies_all_seven_rules",
+    "conformance/fixtures/laravel.json#laravel:rule:admin-area-code-valid",
+    "conformance/fixtures/laravel.json#laravel:rule:admin-area-code-country-without-areas",
+]
 
 [[ability]]
 id = "laravel.rule.postal-code"
 upstream = "Validation rule: postal_code (with country and administrative area field resolution)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::postal_code_validation_rule_matches_php_fixtures",
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::typed_laravel_input_applies_all_seven_rules",
+    "conformance/fixtures/laravel.json#laravel:rule:postal-be-valid-1000",
+    "conformance/fixtures/laravel.json#laravel:rule:postal-ie-empty-optional",
+]
 
 [[ability]]
 id = "laravel.routes"
 upstream = "JSON routes: GET /{prefix}/countries and GET /{prefix}/countries/{country_code}/administrative-areas"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::json_routes_match_php_fixtures",
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::disabled_routes_can_be_mounted_manually",
+    "conformance/fixtures/laravel.json#laravel:route:countries",
+    "conformance/fixtures/laravel.json#laravel:route:admin-areas-us",
+    "conformance/fixtures/laravel.json#laravel:route:admin-areas-unknown-404",
+]
 
 [[ability]]
 id = "laravel.translations"
 upstream = "Validation messages in en and pt-br with :attribute and :type substitution"
-status = "planned"
+status = "covered"
 core = false
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::translations_match_php_fixtures",
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::typed_laravel_input_uses_portuguese_validation_messages",
+    "conformance/fixtures/laravel.json#laravel:translations:en",
+    "conformance/fixtures/laravel.json#laravel:translations:pt-br",
+]
 
 [[ability]]
 id = "laravel.config"
 upstream = "Config addressing.routes.enabled (default true), addressing.routes.prefix (default 'galahad/addressing') and AddressingServiceProvider"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::config_defaults_match_php_fixture",
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::disabled_routes_can_be_mounted_manually",
+    "conformance/fixtures/laravel.json#laravel:config:defaults",
+]

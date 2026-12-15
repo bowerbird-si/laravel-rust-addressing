@@ -24,7 +24,16 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+indexmap.workspace = true
+laravel-rust.workspace = true
 laravel-rust-addressing-core = { version = "0.1.0", path = "../laravel-rust-addressing-core" }
+
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tokio = { version = "1", features = ["macros", "rt"] }
 
 [lints]
 workspace = true

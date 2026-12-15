@@ -13,8 +13,8 @@ authors = ["Bowerbird SI"]
 
 [workspace.dependencies]
 flate2 = "1"
-# Added to adapter crate in the next PR:
-# laravel-rust = { version = "0.3", default-features = false }
+indexmap = { version = "2", features = ["serde"] }
+laravel-rust = { version = "0.3", default-features = false }
 regex = "1"
 serde = { version = "1", features = ["derive"] }
 # 1.0.157 is the first version without RUSTSEC-2026-0649 and RUSTSEC-2026-0650.
