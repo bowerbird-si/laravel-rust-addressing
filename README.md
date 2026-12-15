@@ -1,7 +1,7 @@
 # laravel-rust-addressing
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-addressing/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-addressing/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20256%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND CC-BY-4.0 AND Unicode-3.0](https://img.shields.io/badge/licence-MIT%20AND%20CC--BY--4.0%20AND%20Unicode--3.0-blue?style=flat)](#status-and-licence) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/crates/laravel-rust-addressing/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-addressing/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-addressing/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-addressing?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-addressing) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-addressing?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-addressing) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20256%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND CC-BY-4.0 AND Unicode-3.0](https://img.shields.io/badge/licence-MIT%20AND%20CC--BY--4.0%20AND%20Unicode--3.0-blue?style=flat)](#status-and-licence)
 <!-- /kit:badges -->
 
 Rust port of [`galahad/laravel-addressing`](https://github.com/glhd/laravel-addressing) and [`commerceguys/addressing`](https://github.com/commerceguys/addressing): international address formats, countries, subdivisions, postal-code validation, zones and formatters.
@@ -15,7 +15,7 @@ with Laravel for Rust 0.3 or depend on `laravel-rust-addressing-core` directly w
 
 ```toml
 [dependencies]
-laravel-rust-addressing = { git = "https://github.com/bowerbird-si/laravel-rust-addressing" }
+laravel-rust-addressing = "0.1"
 ```
 
 ```rust
@@ -154,14 +154,14 @@ maps the ported PHP classes, rules, routes and exceptions to Rust.
 
 ```toml
 [dependencies]
-laravel-rust-addressing = { git = "https://github.com/bowerbird-si/laravel-rust-addressing" }
+laravel-rust-addressing = "0.1"
 ```
 
 For programs without Laravel for Rust, depend on `laravel-rust-addressing-core`:
 
 ```toml
 [dependencies]
-laravel-rust-addressing-core = { git = "https://github.com/bowerbird-si/laravel-rust-addressing" }
+laravel-rust-addressing-core = "0.1"
 ```
 
 Register `AddressingServiceProvider` in your application. Configure routes and locales via

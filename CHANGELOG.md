@@ -6,6 +6,10 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
+Requires `laravel-rust` 0.3 (adapter crate); `laravel-rust-addressing-core` has no framework dependency.
+
 ### Added
 
 - Framework-free `laravel-rust-addressing-core` crate porting `commerceguys/addressing` v2.4.0:

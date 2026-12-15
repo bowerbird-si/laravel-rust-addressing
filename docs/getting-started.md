@@ -14,14 +14,14 @@ Add the adapter crate to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-addressing = { git = "https://github.com/bowerbird-si/laravel-rust-addressing" }
+laravel-rust-addressing = "0.1"
 ```
 
 If your application does not use Laravel for Rust, depend on the core crate instead:
 
 ```toml
 [dependencies]
-laravel-rust-addressing-core = { git = "https://github.com/bowerbird-si/laravel-rust-addressing" }
+laravel-rust-addressing-core = "0.1"
 ```
 
 ## First lookup and format
