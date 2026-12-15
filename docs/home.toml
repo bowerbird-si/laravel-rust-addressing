@@ -1,0 +1,39 @@
+tagline = "Rust port of galahad/laravel-addressing: countries, subdivisions, postal formats, zones and validation"
+lead = "Work with international postal addresses using 256 countries across 148 CLDR v48 locales, 206 country address formats, 549 hierarchical subdivision groups, UPU postal-label formatters, shipping zones, and Laravel for Rust 0.3 validation rules and JSON routes."
+install = "laravel-rust-addressing = { git = \"https://github.com/bowerbird-si/laravel-rust-addressing\" }"
+
+[[feature]]
+title = "256 countries in 148 locales"
+text = "Look up ISO/CLDR country codes, three-letter and numeric codes, currencies, IANA timezones, and CLDR-collated country lists with locale fallback chains."
+
+[[feature]]
+title = "206 country address formats"
+text = "Inspect required, used, uppercase and subdivision fields, field labels, postal-code patterns and international prefixes for over 200 countries including Belgium."
+
+[[feature]]
+title = "Hierarchical subdivisions"
+text = "Traverse up to three subdivision levels with Latin and local-script names and codes, plus SubdivisionUpdater for migrating legacy values."
+
+[[feature]]
+title = "Display and postal-label formatters"
+text = "Format HTML or plain-text display addresses with local script ordering, or Universal Postal Union shipping labels with domestic and international rules."
+
+[[feature]]
+title = "Shipping and tax zones"
+text = "Match addresses against countries, subdivisions and postal-code lists, numeric ranges or regular expressions without expanding ranges into memory."
+
+[[feature]]
+title = "Laravel for Rust 0.3 adapter"
+text = "Ships AddressingServiceProvider, seven ValidationRule implementations, English and Brazilian Portuguese messages, and both JSON dropdown routes."
+
+[[example]]
+title = "Format a Belgian postal label"
+code = "let address = Address::default()\n    .with_country_code(\"BE\")\n    .with_address_line1(\"Voorbeeldstraat 42\")\n    .with_postal_code(\"1000\")\n    .with_locality(\"Brussel\");\nlet mut opts = PostalLabelFormatOptions::default();\nopts.origin_country = \"FR\".into();\nlet label = PostalLabelFormatter::new().format(&address, &opts)?;"
+
+[[example]]
+title = "Validate country, state and postal code"
+code = "#[laravel::input]\n#[validate(anyone)]\nstruct CheckoutAddress {\n    #[validate(required, CountryRule::new())]\n    country: String,\n    #[validate(AdministrativeAreaRule::new())]\n    state: String,\n    #[validate(required, PostalCodeRule::new())]\n    postal_code: String,\n}"
+
+[[example]]
+title = "Match a Benelux or VAT zone"
+code = "let zone = Zone::new(\"german_vat\", \"German VAT\", vec![\n    ZoneTerritory::new(\"DE\")?,\n    ZoneTerritory::new(\"AT\")?.with_included_postal_codes(\"6691, 6991:6993\"),\n])?;\nassert!(zone.matches(&Address::default().with_country_code(\"AT\").with_postal_code(\"6992\")));"

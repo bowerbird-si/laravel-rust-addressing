@@ -6,10 +6,10 @@
 
 Rust port of [`galahad/laravel-addressing`](https://github.com/glhd/laravel-addressing) and [`commerceguys/addressing`](https://github.com/commerceguys/addressing): international address formats, countries, subdivisions, postal-code validation, zones and formatters.
 
-It aims to produce the same output as the PHP package on Laravel for Rust, and is tested against fixtures
-that PHP itself generates.
-
-**Status:** in development, not released yet.
+Look up 256 countries across 148 Unicode CLDR v48 locales, inspect 206 country address formats and
+549 hierarchical subdivision groups, validate addresses and postal codes, match shipping or tax zones,
+and format display addresses or Universal Postal Union shipping labels. Use `laravel-rust-addressing`
+with Laravel for Rust 0.3 or depend on `laravel-rust-addressing-core` directly without a framework.
 
 ## Quick start
 
@@ -19,15 +19,86 @@ laravel-rust-addressing = { git = "https://github.com/bowerbird-si/laravel-rust-
 ```
 
 ```rust
-//! Quick start: the README shows this program, and CI builds and runs it.
+use laravel_rust_addressing::core::{Address, DefaultFormatOptions, PostalLabelFormatOptions};
+use laravel_rust_addressing::{Addressing, PostalCodeRule};
 
-fn main() {
-    println!("laravel-rust-addressing {}", laravel_rust_addressing::version());
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let addressing = Addressing::new();
+    let belgium = addressing.country_or_fail("be")?;
+    println!("{} ({})", belgium.name(), belgium.country_code());
+
+    let address = Address::default()
+        .with_country_code(belgium.country_code())
+        .with_given_name("Jane")
+        .with_family_name("Van Placeholder")
+        .with_address_line1("99 Example Street")
+        .with_postal_code("1000")
+        .with_locality("Brussels");
+
+    let mut display = DefaultFormatOptions::default();
+    display.html = false;
+    println!(
+        "Display address\n{}",
+        addressing.default_formatter().format(&address, &display)?
+    );
+
+    let mut label = PostalLabelFormatOptions::default();
+    label.origin_country = "US".into();
+    println!(
+        "\nPostal label\n{}",
+        addressing.postal_label_formatter().format(&address, &label)?
+    );
+
+    let california = addressing
+        .country_or_fail("US")?
+        .administrative_area_or_fail("CA")?;
+    println!("\n{} ({})", california.name(), california.code());
+    println!(
+        "Belgian postal code {} is valid: {}",
+        address.postal_code(),
+        PostalCodeRule::new().passes(
+            &addressing,
+            address.postal_code(),
+            Some(belgium.country_code()),
+            None
+        ),
+    );
+    Ok(())
 }
 ```
 
 The same program is [`crates/laravel-rust-addressing/examples/quickstart.rs`](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/crates/laravel-rust-addressing/examples/quickstart.rs);
 CI builds and runs it.
+
+In a Laravel for Rust application, register `AddressingServiceProvider` to bind `Addressing`,
+mount the JSON routes, and use the seven validation rules on `#[laravel::input]` structs:
+
+```rust
+use laravel::Application;
+use laravel_rust_addressing::{
+    AddressingServiceProvider, AdministrativeAreaRule, CountryRule, PostalCodeRule,
+};
+
+#[laravel::input]
+#[validate(anyone)]
+struct ShippingAddressInput {
+    #[validate(required, CountryRule::new())]
+    country: String,
+    #[validate(AdministrativeAreaRule::new())]
+    state: String,
+    #[validate(required, PostalCodeRule::new())]
+    postal_code: String,
+}
+
+fn configure() -> laravel::foundation::ApplicationBuilder {
+    Application::configure().with_providers(|providers| {
+        providers.add(AddressingServiceProvider);
+    })
+}
+```
+
+See the [guide](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/docs/index.md)
+for formatting, zones, validation rules, HTTP routes, recipes and PHP migration notes.
 
 ## PHP parity
 
@@ -45,11 +116,56 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 
 ## Differences from PHP
 
-None yet. Every deliberate difference is listed here, with its reason.
+- **Dataset version (`commerceguys/addressing` v2.4.0).** Upstream `galahad/laravel-addressing` 4.0.0
+  requires `commerceguys/addressing` `^1.4`, whereas this port bundles the newer
+  `commerceguys/addressing` v2.4.0 dataset (CLDR v48, 256 countries across 148 locales, 206 address
+  formats, 549 subdivision files, and `SubdivisionUpdater`).
+- **Postal-code rule matching.** Following `commerceguys/addressing` v2.4.0's
+  `AddressFormatConstraintValidator`, `PostalCodeRule` matches the full postal code case-insensitively
+  against the subdivision's `postal_code_pattern` when defined or the country's `postal_code_pattern`
+  otherwise (v1.4's `PatternType::START` was removed in v2.x).
+- **Per-call locale overrides.** `Addressing::country_in_locale` and `Addressing::countries(Some(locale))`
+  always honour the requested locale instead of reusing a single cached locale map.
+- **`SubdivisionEntity::is()`.** Compares subdivision code, country, and parent chain accurately; PHP's
+  `Subdivision::is()` has an operator-precedence bug (`! $this->getCode() === $subdivision->getCode()`).
+- **Application locale configuration.** Laravel for Rust 0.3 does not define `app.locale` or
+  `app.fallback_locale` on its built-in app config section, so `AddressingConfig` reads `APP_LOCALE`
+  and `APP_FALLBACK_LOCALE` directly.
+- **Regex engine in `PostalCodeHelper`.** Rules starting with `/` translate PCRE modifiers (`i`, `m`,
+  `s`, `x`, `u`) to Rust's linear-time `regex` engine; lookarounds and backreferences are not supported.
+  Numeric postal-code ranges (`1000:1299`) compare bounds directly without expanding ranges into memory.
+- **Embedded data.** Country, address-format, subdivision, and update tables are embedded as
+  gzip-compressed JSON and decoded lazily on first use, requiring no runtime filesystem access.
+
+[Migrating from PHP](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/docs/migrating-from-php.md)
+maps every PHP class, rule, route and exception to Rust.
 
 ## Installation and configuration
 
-See the [guide](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/docs/index.md).
+```toml
+[dependencies]
+laravel-rust-addressing = { git = "https://github.com/bowerbird-si/laravel-rust-addressing" }
+```
+
+For programs without Laravel for Rust, depend on `laravel-rust-addressing-core`:
+
+```toml
+[dependencies]
+laravel-rust-addressing-core = { git = "https://github.com/bowerbird-si/laravel-rust-addressing" }
+```
+
+Register `AddressingServiceProvider` in your application. Configure routes and locales via
+environment variables or `AddressingConfig`:
+
+| Setting | Environment variable | Default |
+| --- | --- | --- |
+| `routes_enabled` | `ADDRESSING_ROUTES_ENABLED` | `true` |
+| `routes_prefix` | `ADDRESSING_ROUTES_PREFIX` | `"galahad/addressing"` |
+| `locale` | `APP_LOCALE` | `"en"` |
+| `fallback_locale` | `APP_FALLBACK_LOCALE` | `"en"` |
+
+See [Getting started](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/docs/getting-started.md)
+and [Validation and routes](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/docs/validation-and-routes.md).
 
 ## Compatibility
 
@@ -61,7 +177,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-addressing/blob/mai
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-28 tests · 255 PHP fixtures (counted by `kit readme`)
+31 tests · 255 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
@@ -80,11 +196,30 @@ sure, open an issue first.
 
 ## Credits
 
-Based on [galahad/laravel-addressing](https://github.com/glhd/laravel-addressing). Its licence notice is in [NOTICE](NOTICE).
+Ports [`galahad/laravel-addressing`](https://github.com/glhd/laravel-addressing) 4.0.0 and
+[`commerceguys/addressing`](https://github.com/commerceguys/addressing) v2.4.0.
+
+### Provenance
+
+The embedded data tables in `crates/laravel-rust-addressing-core/data/` are generated reproducibly by
+[`scripts/generate-data.php`](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/scripts/generate-data.php)
+from `commerceguys/addressing` v2.4.0 (commit `164051e14fde8e2805096035c83964f36af22e62`, MIT):
+
+- **Country names and metadata** (`countries.json.gz`): derived from Unicode CLDR v48
+  (`unicode-org/cldr-json`), licensed under `Unicode-3.0` (`LICENSES/Unicode-3.0.txt`).
+- **Address formats and subdivisions** (`address_formats.json.gz`, `subdivisions.json.gz`): initially
+  generated from Google's [Address Data Service](https://chromium-i18n.appspot.com/ssl-address)
+  (Copyright 2021 Google LLC, licensed under `CC-BY-4.0`, `LICENSES/CC-BY-4.0.txt`) and maintained by
+  `commerceguys/addressing` under MIT.
+- **Subdivision update map** (`subdivision_updates.json.gz`): from `commerceguys/addressing` v2.4.0
+  (MIT).
+- **Per-country timezone identifiers** (in `countries.json.gz`): IANA Time Zone Database (Public
+  Domain, via PHP 8.5's bundled tzdb).
+
+All upstream copyright notices and licence texts are preserved in [NOTICE](NOTICE) and
+[LICENSES/](LICENSES/).
 
 ## Status and licence
-
-Maintenance status: active.
 
 <!-- kit:licence -->
 Licence: `MIT AND CC-BY-4.0 AND Unicode-3.0`. The [MIT licence](LICENSE) covers the code.
@@ -92,5 +227,7 @@ Licence: `MIT AND CC-BY-4.0 AND Unicode-3.0`. The [MIT licence](LICENSE) covers 
 - `laravel-rust-addressing`: `MIT AND CC-BY-4.0 AND Unicode-3.0`. See [NOTICE](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/crates/laravel-rust-addressing/NOTICE) and [LICENSES/](https://github.com/bowerbird-si/laravel-rust-addressing/tree/main/crates/laravel-rust-addressing/LICENSES/) for bundled data.
 - `laravel-rust-addressing-core`: `MIT AND CC-BY-4.0 AND Unicode-3.0`. See [NOTICE](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/crates/laravel-rust-addressing-core/NOTICE) and [LICENSES/](https://github.com/bowerbird-si/laravel-rust-addressing/tree/main/crates/laravel-rust-addressing-core/LICENSES/) for bundled data.
 <!-- /kit:licence -->
+
+Active maintenance. Dataset attribution is in [NOTICE](NOTICE).
 
 Community package, not affiliated with Laravel.
