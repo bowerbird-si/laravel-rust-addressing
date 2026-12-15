@@ -7,10 +7,7 @@ use crate::translations::validation_message;
 use crate::{Addressing, CountryEntity};
 
 fn text(value: Option<&InputValue>) -> Option<&str> {
-    match value? {
-        InputValue::String(value) => Some(value),
-        _ => None,
-    }
+    value?.as_str()
 }
 
 fn verdict(
@@ -252,8 +249,7 @@ impl PostalCodeRule {
         let custom = self.administrative_area_field.as_deref();
         let names = custom.as_ref().map_or(DEFAULT_FIELDS, std::slice::from_ref);
         names.iter().filter_map(|name| field.get(name)).find(|value| {
-            !matches!(value, InputValue::Null)
-                && !matches!(value, InputValue::String(text) if text.is_empty() || text == "0")
+            !value.is_null() && !value.as_str().is_some_and(|text| text.is_empty() || text == "0")
         })
     }
 }
