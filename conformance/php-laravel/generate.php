@@ -329,7 +329,9 @@ $cases[] = [
 ];
 
 $beAreasResp = $areasController($addressing, $configRepo, Request::create('/galahad/addressing/countries/be/administrative-areas', 'GET'), 'be');
-$beAreasPayload = json_decode((string) $beAreasResp->getContent(), true, 512, JSON_THROW_ON_ERROR);
+$beAreasRaw = (string) $beAreasResp->getContent();
+$beAreasPayload = json_decode($beAreasRaw, true, 512, JSON_THROW_ON_ERROR);
+$beAreasObj = json_decode($beAreasRaw, false, 512, JSON_THROW_ON_ERROR);
 $cases[] = [
     'id' => 'laravel:route:admin-areas-be-empty',
     'op' => 'route_admin_areas',
@@ -338,7 +340,7 @@ $cases[] = [
     'label' => $beAreasPayload['label'],
     'response_country_code' => $beAreasPayload['country_code'],
     'options_count' => count($beAreasPayload['options']),
-    'options_json' => json_encode($beAreasPayload['options'], JSON_THROW_ON_ERROR),
+    'options_json' => json_encode($beAreasObj->options, JSON_THROW_ON_ERROR),
 ];
 
 $cases[] = [

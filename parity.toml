@@ -482,7 +482,7 @@ status = "diverged"
 core = false
 reason = "Honours the requested per-call locale on every country_in_locale() and countries(Some(locale)) call instead of reusing a single cached locale."
 tests = [
-    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::addressing_country_lookups_match_php_fixtures",
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::provider_resolves_facade_and_preserves_locale_order_in_json",
 ]
 
 [[ability]]
