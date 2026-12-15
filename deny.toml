@@ -16,6 +16,16 @@ confidence-threshold = 0.9
 name = "finl_unicode"
 allow = ["Unicode-DFS-2016"]
 
+# The two published crates bundle address formats and subdivisions derived from Google's
+# Address Data Service (CC-BY-4.0) alongside Unicode CLDR v48 country names (Unicode-3.0).
+[[licenses.exceptions]]
+name = "laravel-rust-addressing-core"
+allow = ["CC-BY-4.0"]
+
+[[licenses.exceptions]]
+name = "laravel-rust-addressing"
+allow = ["CC-BY-4.0"]
+
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"

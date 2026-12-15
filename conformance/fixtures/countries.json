@@ -1,0 +1,751 @@
+{
+    "cases": [
+        {
+            "id": "country:get:be-en",
+            "op": "get",
+            "country_code": "BE",
+            "locale": "en",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "BE",
+                    "name": "Belgium",
+                    "three_letter_code": "BEL",
+                    "numeric_code": "056",
+                    "currency_code": "EUR",
+                    "locale": "en",
+                    "timezones": [
+                        "Europe/Brussels"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:be-lower",
+            "op": "get",
+            "country_code": "be",
+            "locale": "en",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "BE",
+                    "name": "Belgium",
+                    "three_letter_code": "BEL",
+                    "numeric_code": "056",
+                    "currency_code": "EUR",
+                    "locale": "en",
+                    "timezones": [
+                        "Europe/Brussels"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:be-nl",
+            "op": "get",
+            "country_code": "BE",
+            "locale": "nl",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "BE",
+                    "name": "België",
+                    "three_letter_code": "BEL",
+                    "numeric_code": "056",
+                    "currency_code": "EUR",
+                    "locale": "nl",
+                    "timezones": [
+                        "Europe/Brussels"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:be-nl-be-fallback",
+            "op": "get",
+            "country_code": "BE",
+            "locale": "nl-BE",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "BE",
+                    "name": "België",
+                    "three_letter_code": "BEL",
+                    "numeric_code": "056",
+                    "currency_code": "EUR",
+                    "locale": "nl",
+                    "timezones": [
+                        "Europe/Brussels"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:be-fr-be",
+            "op": "get",
+            "country_code": "BE",
+            "locale": "fr-BE",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "BE",
+                    "name": "Belgique",
+                    "three_letter_code": "BEL",
+                    "numeric_code": "056",
+                    "currency_code": "EUR",
+                    "locale": "fr-BE",
+                    "timezones": [
+                        "Europe/Brussels"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:be-de",
+            "op": "get",
+            "country_code": "BE",
+            "locale": "de",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "BE",
+                    "name": "Belgien",
+                    "three_letter_code": "BEL",
+                    "numeric_code": "056",
+                    "currency_code": "EUR",
+                    "locale": "de",
+                    "timezones": [
+                        "Europe/Brussels"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:us-en",
+            "op": "get",
+            "country_code": "US",
+            "locale": "en",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "US",
+                    "name": "United States",
+                    "three_letter_code": "USA",
+                    "numeric_code": "840",
+                    "currency_code": "USD",
+                    "locale": "en",
+                    "timezones": [
+                        "America/Adak",
+                        "America/Anchorage",
+                        "America/Boise",
+                        "America/Chicago",
+                        "America/Denver",
+                        "America/Detroit",
+                        "America/Indiana/Indianapolis",
+                        "America/Indiana/Knox",
+                        "America/Indiana/Marengo",
+                        "America/Indiana/Petersburg",
+                        "America/Indiana/Tell_City",
+                        "America/Indiana/Vevay",
+                        "America/Indiana/Vincennes",
+                        "America/Indiana/Winamac",
+                        "America/Juneau",
+                        "America/Kentucky/Louisville",
+                        "America/Kentucky/Monticello",
+                        "America/Los_Angeles",
+                        "America/Menominee",
+                        "America/Metlakatla",
+                        "America/New_York",
+                        "America/Nome",
+                        "America/North_Dakota/Beulah",
+                        "America/North_Dakota/Center",
+                        "America/North_Dakota/New_Salem",
+                        "America/Phoenix",
+                        "America/Sitka",
+                        "America/Yakutat",
+                        "Pacific/Honolulu"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:us-fr",
+            "op": "get",
+            "country_code": "US",
+            "locale": "fr",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "US",
+                    "name": "États-Unis",
+                    "three_letter_code": "USA",
+                    "numeric_code": "840",
+                    "currency_code": "USD",
+                    "locale": "fr",
+                    "timezones": [
+                        "America/Adak",
+                        "America/Anchorage",
+                        "America/Boise",
+                        "America/Chicago",
+                        "America/Denver",
+                        "America/Detroit",
+                        "America/Indiana/Indianapolis",
+                        "America/Indiana/Knox",
+                        "America/Indiana/Marengo",
+                        "America/Indiana/Petersburg",
+                        "America/Indiana/Tell_City",
+                        "America/Indiana/Vevay",
+                        "America/Indiana/Vincennes",
+                        "America/Indiana/Winamac",
+                        "America/Juneau",
+                        "America/Kentucky/Louisville",
+                        "America/Kentucky/Monticello",
+                        "America/Los_Angeles",
+                        "America/Menominee",
+                        "America/Metlakatla",
+                        "America/New_York",
+                        "America/Nome",
+                        "America/North_Dakota/Beulah",
+                        "America/North_Dakota/Center",
+                        "America/North_Dakota/New_Salem",
+                        "America/Phoenix",
+                        "America/Sitka",
+                        "America/Yakutat",
+                        "Pacific/Honolulu"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:br-en",
+            "op": "get",
+            "country_code": "BR",
+            "locale": "en",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "BR",
+                    "name": "Brazil",
+                    "three_letter_code": "BRA",
+                    "numeric_code": "076",
+                    "currency_code": "BRL",
+                    "locale": "en",
+                    "timezones": [
+                        "America/Araguaina",
+                        "America/Bahia",
+                        "America/Belem",
+                        "America/Boa_Vista",
+                        "America/Campo_Grande",
+                        "America/Cuiaba",
+                        "America/Eirunepe",
+                        "America/Fortaleza",
+                        "America/Maceio",
+                        "America/Manaus",
+                        "America/Noronha",
+                        "America/Porto_Velho",
+                        "America/Recife",
+                        "America/Rio_Branco",
+                        "America/Santarem",
+                        "America/Sao_Paulo"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:jp-ja",
+            "op": "get",
+            "country_code": "JP",
+            "locale": "ja",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "JP",
+                    "name": "日本",
+                    "three_letter_code": "JPN",
+                    "numeric_code": "392",
+                    "currency_code": "JPY",
+                    "locale": "ja",
+                    "timezones": [
+                        "Asia/Tokyo"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:cn-zh",
+            "op": "get",
+            "country_code": "CN",
+            "locale": "zh-CN",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "CN",
+                    "name": "中国",
+                    "three_letter_code": "CHN",
+                    "numeric_code": "156",
+                    "currency_code": "CNY",
+                    "locale": "zh",
+                    "timezones": [
+                        "Asia/Shanghai",
+                        "Asia/Urumqi"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:ic-no-alpha3",
+            "op": "get",
+            "country_code": "IC",
+            "locale": "en",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "IC",
+                    "name": "Canary Islands",
+                    "three_letter_code": null,
+                    "numeric_code": null,
+                    "currency_code": "EUR",
+                    "locale": "en",
+                    "timezones": []
+                }
+            }
+        },
+        {
+            "id": "country:get:ea-no-alpha3",
+            "op": "get",
+            "country_code": "EA",
+            "locale": "en",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "EA",
+                    "name": "Ceuta & Melilla",
+                    "three_letter_code": null,
+                    "numeric_code": null,
+                    "currency_code": "EUR",
+                    "locale": "en",
+                    "timezones": []
+                }
+            }
+        },
+        {
+            "id": "country:get:ac-no-numeric",
+            "op": "get",
+            "country_code": "AC",
+            "locale": "en",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "AC",
+                    "name": "Ascension Island",
+                    "three_letter_code": "ASC",
+                    "numeric_code": null,
+                    "currency_code": "SHP",
+                    "locale": "en",
+                    "timezones": []
+                }
+            }
+        },
+        {
+            "id": "country:get:de-timezones",
+            "op": "get",
+            "country_code": "DE",
+            "locale": "en",
+            "expected": {
+                "ok": true,
+                "value": {
+                    "country_code": "DE",
+                    "name": "Germany",
+                    "three_letter_code": "DEU",
+                    "numeric_code": "276",
+                    "currency_code": "EUR",
+                    "locale": "en",
+                    "timezones": [
+                        "Europe/Berlin",
+                        "Europe/Busingen"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "country:get:unknown-xx",
+            "op": "get",
+            "country_code": "XX",
+            "locale": "en",
+            "expected": {
+                "ok": false,
+                "exception": "CommerceGuys\\Addressing\\Exception\\UnknownCountryException",
+                "message": "XX"
+            }
+        },
+        {
+            "id": "country:list:en",
+            "op": "get_list",
+            "locale": "en",
+            "count": 256,
+            "first_five": [
+                [
+                    "AF",
+                    "Afghanistan"
+                ],
+                [
+                    "AX",
+                    "Åland Islands"
+                ],
+                [
+                    "AL",
+                    "Albania"
+                ],
+                [
+                    "DZ",
+                    "Algeria"
+                ],
+                [
+                    "AS",
+                    "American Samoa"
+                ]
+            ],
+            "last_five": [
+                [
+                    "WF",
+                    "Wallis & Futuna"
+                ],
+                [
+                    "EH",
+                    "Western Sahara"
+                ],
+                [
+                    "YE",
+                    "Yemen"
+                ],
+                [
+                    "ZM",
+                    "Zambia"
+                ],
+                [
+                    "ZW",
+                    "Zimbabwe"
+                ]
+            ],
+            "sample": {
+                "BE": "Belgium",
+                "FR": "France",
+                "NL": "Netherlands",
+                "DE": "Germany",
+                "US": "United States",
+                "GB": "United Kingdom",
+                "JP": "Japan"
+            }
+        },
+        {
+            "id": "country:list:nl",
+            "op": "get_list",
+            "locale": "nl",
+            "count": 256,
+            "first_five": [
+                [
+                    "AF",
+                    "Afghanistan"
+                ],
+                [
+                    "AX",
+                    "Åland"
+                ],
+                [
+                    "AL",
+                    "Albanië"
+                ],
+                [
+                    "DZ",
+                    "Algerije"
+                ],
+                [
+                    "AS",
+                    "Amerikaans-Samoa"
+                ]
+            ],
+            "last_five": [
+                [
+                    "GS",
+                    "Zuid-Georgia en Zuidelijke Sandwicheilanden"
+                ],
+                [
+                    "KR",
+                    "Zuid-Korea"
+                ],
+                [
+                    "SS",
+                    "Zuid-Soedan"
+                ],
+                [
+                    "SE",
+                    "Zweden"
+                ],
+                [
+                    "CH",
+                    "Zwitserland"
+                ]
+            ],
+            "sample": {
+                "BE": "België",
+                "FR": "Frankrijk",
+                "NL": "Nederland",
+                "DE": "Duitsland",
+                "US": "Verenigde Staten",
+                "GB": "Verenigd Koninkrijk",
+                "JP": "Japan"
+            }
+        },
+        {
+            "id": "country:list:fr-be",
+            "op": "get_list",
+            "locale": "fr-BE",
+            "count": 256,
+            "first_five": [
+                [
+                    "AF",
+                    "Afghanistan"
+                ],
+                [
+                    "ZA",
+                    "Afrique du Sud"
+                ],
+                [
+                    "AL",
+                    "Albanie"
+                ],
+                [
+                    "DZ",
+                    "Algérie"
+                ],
+                [
+                    "DE",
+                    "Allemagne"
+                ]
+            ],
+            "last_five": [
+                [
+                    "VN",
+                    "Viêt Nam"
+                ],
+                [
+                    "WF",
+                    "Wallis-et-Futuna"
+                ],
+                [
+                    "YE",
+                    "Yémen"
+                ],
+                [
+                    "ZM",
+                    "Zambie"
+                ],
+                [
+                    "ZW",
+                    "Zimbabwe"
+                ]
+            ],
+            "sample": {
+                "BE": "Belgique",
+                "FR": "France",
+                "NL": "Pays-Bas",
+                "DE": "Allemagne",
+                "US": "États-Unis",
+                "GB": "Royaume-Uni",
+                "JP": "Japon"
+            }
+        },
+        {
+            "id": "country:list:de",
+            "op": "get_list",
+            "locale": "de",
+            "count": 256,
+            "first_five": [
+                [
+                    "AF",
+                    "Afghanistan"
+                ],
+                [
+                    "EG",
+                    "Ägypten"
+                ],
+                [
+                    "AX",
+                    "Ålandinseln"
+                ],
+                [
+                    "AL",
+                    "Albanien"
+                ],
+                [
+                    "DZ",
+                    "Algerien"
+                ]
+            ],
+            "last_five": [
+                [
+                    "WF",
+                    "Wallis und Futuna"
+                ],
+                [
+                    "CX",
+                    "Weihnachtsinsel"
+                ],
+                [
+                    "EH",
+                    "Westsahara"
+                ],
+                [
+                    "CF",
+                    "Zentralafrikanische Republik"
+                ],
+                [
+                    "CY",
+                    "Zypern"
+                ]
+            ],
+            "sample": {
+                "BE": "Belgien",
+                "FR": "Frankreich",
+                "NL": "Niederlande",
+                "DE": "Deutschland",
+                "US": "Vereinigte Staaten",
+                "GB": "Vereinigtes Königreich",
+                "JP": "Japan"
+            }
+        },
+        {
+            "id": "country:list:ja",
+            "op": "get_list",
+            "locale": "ja",
+            "count": 256,
+            "first_five": [
+                [
+                    "IS",
+                    "アイスランド"
+                ],
+                [
+                    "IE",
+                    "アイルランド"
+                ],
+                [
+                    "AZ",
+                    "アゼルバイジャン"
+                ],
+                [
+                    "AC",
+                    "アセンション島"
+                ],
+                [
+                    "AF",
+                    "アフガニスタン"
+                ]
+            ],
+            "last_five": [
+                [
+                    "VI",
+                    "米領ヴァージン諸島"
+                ],
+                [
+                    "AS",
+                    "米領サモア"
+                ],
+                [
+                    "MK",
+                    "北マケドニア"
+                ],
+                [
+                    "MP",
+                    "北マリアナ諸島"
+                ],
+                [
+                    "KP",
+                    "北朝鮮"
+                ]
+            ],
+            "sample": {
+                "BE": "ベルギー",
+                "FR": "フランス",
+                "NL": "オランダ",
+                "DE": "ドイツ",
+                "US": "アメリカ合衆国",
+                "GB": "イギリス",
+                "JP": "日本"
+            }
+        },
+        {
+            "id": "country:list:zh-hans-alias",
+            "op": "get_list",
+            "locale": "zh-CN",
+            "count": 256,
+            "first_five": [
+                [
+                    "AL",
+                    "阿尔巴尼亚"
+                ],
+                [
+                    "DZ",
+                    "阿尔及利亚"
+                ],
+                [
+                    "AF",
+                    "阿富汗"
+                ],
+                [
+                    "AR",
+                    "阿根廷"
+                ],
+                [
+                    "AE",
+                    "阿拉伯联合酋长国"
+                ]
+            ],
+            "last_five": [
+                [
+                    "CL",
+                    "智利"
+                ],
+                [
+                    "CF",
+                    "中非共和国"
+                ],
+                [
+                    "CN",
+                    "中国"
+                ],
+                [
+                    "MO",
+                    "中国澳门特别行政区"
+                ],
+                [
+                    "HK",
+                    "中国香港特别行政区"
+                ]
+            ],
+            "sample": {
+                "BE": "比利时",
+                "FR": "法国",
+                "NL": "荷兰",
+                "DE": "德国",
+                "US": "美国",
+                "GB": "英国",
+                "JP": "日本"
+            }
+        },
+        {
+            "id": "country:get-all:en-summary",
+            "op": "get_all_summary",
+            "locale": "en",
+            "count": 256,
+            "first_code": "AF",
+            "last_code": "ZW",
+            "be": {
+                "country_code": "BE",
+                "name": "Belgium",
+                "three_letter_code": "BEL",
+                "numeric_code": "056",
+                "currency_code": "EUR"
+            }
+        }
+    ]
+}

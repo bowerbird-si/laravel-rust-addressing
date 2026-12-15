@@ -1,4 +1,5 @@
 /target
 /conformance/php/vendor
+/conformance/php-laravel/vendor
 /fuzz/target
 /fuzz/corpus/*/.*

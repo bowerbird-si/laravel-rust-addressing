@@ -7,6 +7,8 @@
 //! ```
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
+/// Framework-free equivalents of the `CommerceGuys\Addressing` package.
+pub use laravel_rust_addressing_core as core;
 
 /// The version of this crate.
 ///

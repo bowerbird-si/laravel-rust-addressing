@@ -1,11 +1,12 @@
 {
-    "name": "bowerbird-si/laravel-rust-addressing-conformance",
-    "description": "The PHP oracle for laravel-rust-addressing's conformance fixtures.",
+    "name": "bowerbird-si/laravel-rust-addressing-conformance-core",
+    "description": "The PHP oracle for commerceguys/addressing v2.4.0 conformance fixtures.",
     "type": "project",
     "license": "MIT",
     "require": {
-        "php": "^8.4",
-        "galahad/laravel-addressing": "4.0.0"
+        "php": "^8.5",
+        "commerceguys/addressing": "2.4.0",
+        "symfony/validator": "^7.2 || ^8.0"
     },
     "config": {
         "sort-packages": true

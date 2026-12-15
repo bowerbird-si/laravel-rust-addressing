@@ -5,7 +5,16 @@ documentation = "https://docs.rs/laravel-rust-addressing"
 readme = "README.md"
 keywords = ["laravel", "addressing", "laravel-addressing", "galahad", "postal"]
 categories = ["web-programming", "internationalization"]
-include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+include = [
+    "src/**",
+    "examples/**",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/Unicode-3.0.txt",
+    "Cargo.toml",
+]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,6 +24,7 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+laravel-rust-addressing-core = { version = "0.1.0", path = "../laravel-rust-addressing-core" }
 
 [lints]
 workspace = true

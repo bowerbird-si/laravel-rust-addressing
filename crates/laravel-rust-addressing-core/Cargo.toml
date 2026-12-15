@@ -1,0 +1,37 @@
+[package]
+name = "laravel-rust-addressing-core"
+description = "Rust port of galahad/laravel-addressing: international address formats, countries, subdivisions, postal-code validation, zones and formatters from commerceguys/addressing, without a framework. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-addressing-core"
+readme = "README.md"
+keywords = ["laravel", "addressing", "postal", "commerceguys", "galahad"]
+categories = ["web-programming", "internationalization"]
+include = [
+    "src/**",
+    "data/**",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "LICENSES/CC-BY-4.0.txt",
+    "LICENSES/Unicode-3.0.txt",
+    "Cargo.toml",
+]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+flate2.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

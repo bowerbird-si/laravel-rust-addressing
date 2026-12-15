@@ -1,0 +1,382 @@
+{
+    "cases": [
+        {
+            "id": "validation:country:be-valid",
+            "op": "country_constraint",
+            "country_code": "BE",
+            "valid": true,
+            "violation_count": 0
+        },
+        {
+            "id": "validation:country:us-valid",
+            "op": "country_constraint",
+            "country_code": "US",
+            "valid": true,
+            "violation_count": 0
+        },
+        {
+            "id": "validation:country:empty-passes",
+            "op": "country_constraint",
+            "country_code": "",
+            "valid": true,
+            "violation_count": 0
+        },
+        {
+            "id": "validation:country:xx-invalid",
+            "op": "country_constraint",
+            "country_code": "XX",
+            "valid": false,
+            "violation_count": 1
+        },
+        {
+            "id": "validation:country:lowercase-be-invalid",
+            "op": "country_constraint",
+            "country_code": "be",
+            "valid": false,
+            "violation_count": 1
+        },
+        {
+            "id": "validation:address:be-valid",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "BE",
+                "organization": "Example Logistics NV",
+                "given_name": "Jane",
+                "family_name": "Van Placeholder",
+                "address_line1": "Voorbeeldstraat 42",
+                "address_line2": "Bus 3",
+                "postal_code": "1000",
+                "locality": "Brussel"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": true,
+            "violations": []
+        },
+        {
+            "id": "validation:address:be-missing-required",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "BE"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "addressLine1",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "locality",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "postalCode",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                }
+            ]
+        },
+        {
+            "id": "validation:address:be-unused-admin-area",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "BE",
+                "administrative_area": "VLG",
+                "address_line1": "Voorbeeldstraat 1",
+                "postal_code": "8000",
+                "locality": "Brugge"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "administrativeArea",
+                    "message": "This value should be blank"
+                }
+            ]
+        },
+        {
+            "id": "validation:address:be-invalid-postal-3-digits",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "BE",
+                "address_line1": "Voorbeeldstraat 1",
+                "postal_code": "999",
+                "locality": "Brussel"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "postalCode",
+                    "message": "This value is invalid."
+                }
+            ]
+        },
+        {
+            "id": "validation:address:be-invalid-postal-5-digits",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "BE",
+                "address_line1": "Voorbeeldstraat 1",
+                "postal_code": "10000",
+                "locality": "Brussel"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "postalCode",
+                    "message": "This value is invalid."
+                }
+            ]
+        },
+        {
+            "id": "validation:address:be-invalid-postal-alpha",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "BE",
+                "address_line1": "Voorbeeldstraat 1",
+                "postal_code": "ABCD",
+                "locality": "Brussel"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "postalCode",
+                    "message": "This value is invalid."
+                }
+            ]
+        },
+        {
+            "id": "validation:address:be-skip-postal-validation",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "BE",
+                "address_line1": "Voorbeeldstraat 1",
+                "postal_code": "INVALID",
+                "locality": "Brussel"
+            },
+            "overrides": [],
+            "validate_postal_code": false,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                }
+            ]
+        },
+        {
+            "id": "validation:address:be-overrides-optional-postal",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "BE",
+                "address_line1": "Voorbeeldstraat 1",
+                "locality": "Brussel"
+            },
+            "overrides": {
+                "postalCode": "optional"
+            },
+            "validate_postal_code": true,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                }
+            ]
+        },
+        {
+            "id": "validation:address:us-valid",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "US",
+                "given_name": "Alex",
+                "family_name": "Placeholder",
+                "organization": "Example Corp",
+                "address_line1": "123 Example Lane",
+                "locality": "Sampletown",
+                "administrative_area": "CA",
+                "postal_code": "94043"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": true,
+            "violations": []
+        },
+        {
+            "id": "validation:address:us-invalid-state",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "US",
+                "address_line1": "123 Example Lane",
+                "locality": "Sampletown",
+                "administrative_area": "ZZ",
+                "postal_code": "94043"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "administrativeArea",
+                    "message": "This value is invalid."
+                }
+            ]
+        },
+        {
+            "id": "validation:address:co-subdivision-postal-valid",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "CO",
+                "address_line1": "Calle Ejemplo 10",
+                "locality": "Bogotá",
+                "administrative_area": "DC",
+                "postal_code": "110111"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                }
+            ]
+        },
+        {
+            "id": "validation:address:co-subdivision-postal-mismatch",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "CO",
+                "address_line1": "Calle Ejemplo 10",
+                "locality": "Bogotá",
+                "administrative_area": "DC",
+                "postal_code": "050001"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "postalCode",
+                    "message": "This value is invalid."
+                }
+            ]
+        },
+        {
+            "id": "validation:address:cn-hk-subdivision-postal-valid",
+            "op": "address_format_constraint",
+            "address": {
+                "country_code": "CN",
+                "address_line1": "88 Sample Road",
+                "locality": "Hong Kong",
+                "administrative_area": "HK",
+                "postal_code": "999077"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": false,
+            "violations": [
+                {
+                    "field": "givenName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "familyName",
+                    "message": "This value should not be blank"
+                },
+                {
+                    "field": "locality",
+                    "message": "This value is invalid."
+                }
+            ]
+        },
+        {
+            "id": "validation:address:empty-country-noop",
+            "op": "address_format_constraint",
+            "address": {
+                "address_line1": "No country"
+            },
+            "overrides": [],
+            "validate_postal_code": true,
+            "valid": true,
+            "violations": []
+        }
+    ]
+}

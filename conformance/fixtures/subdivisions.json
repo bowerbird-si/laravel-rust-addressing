@@ -1,0 +1,660 @@
+{
+    "cases": [
+        {
+            "id": "subdivision:get:us-ca",
+            "op": "get",
+            "subdivision_id": "CA",
+            "parents": [
+                "US"
+            ],
+            "expected": {
+                "country_code": "US",
+                "parent_id": null,
+                "id": "CA",
+                "code": "CA",
+                "local_code": null,
+                "name": "California",
+                "local_name": null,
+                "locale": null,
+                "postal_code_pattern": null,
+                "has_children": false,
+                "children_count": 0
+            }
+        },
+        {
+            "id": "subdivision:get:us-co",
+            "op": "get",
+            "subdivision_id": "CO",
+            "parents": [
+                "US"
+            ],
+            "expected": {
+                "country_code": "US",
+                "parent_id": null,
+                "id": "CO",
+                "code": "CO",
+                "local_code": null,
+                "name": "Colorado",
+                "local_name": null,
+                "locale": null,
+                "postal_code_pattern": null,
+                "has_children": false,
+                "children_count": 0
+            }
+        },
+        {
+            "id": "subdivision:get:br-ce",
+            "op": "get",
+            "subdivision_id": "CE",
+            "parents": [
+                "BR"
+            ],
+            "expected": {
+                "country_code": "BR",
+                "parent_id": null,
+                "id": "CE",
+                "code": "CE",
+                "local_code": null,
+                "name": "Ceará",
+                "local_name": null,
+                "locale": null,
+                "postal_code_pattern": null,
+                "has_children": true,
+                "children_count": 184
+            }
+        },
+        {
+            "id": "subdivision:get:br-ce-fortaleza",
+            "op": "get",
+            "subdivision_id": "Fortaleza",
+            "parents": [
+                "BR",
+                "CE"
+            ],
+            "expected": {
+                "country_code": "BR",
+                "parent_id": "CE",
+                "id": "Fortaleza",
+                "code": "Fortaleza",
+                "local_code": null,
+                "name": "Fortaleza",
+                "local_name": null,
+                "locale": null,
+                "postal_code_pattern": null,
+                "has_children": false,
+                "children_count": 0
+            }
+        },
+        {
+            "id": "subdivision:get:cn-bj",
+            "op": "get",
+            "subdivision_id": "BJ",
+            "parents": [
+                "CN"
+            ],
+            "expected": {
+                "country_code": "CN",
+                "parent_id": null,
+                "id": "BJ",
+                "code": "Beijing Shi",
+                "local_code": "北京市",
+                "name": "Beijing Shi",
+                "local_name": "北京市",
+                "locale": "zh-Hans",
+                "postal_code_pattern": null,
+                "has_children": true,
+                "children_count": 16
+            }
+        },
+        {
+            "id": "subdivision:get:cn-bj-dongcheng",
+            "op": "get",
+            "subdivision_id": "Dongcheng Qu",
+            "parents": [
+                "CN",
+                "BJ"
+            ],
+            "expected": {
+                "country_code": "CN",
+                "parent_id": "BJ",
+                "id": "Dongcheng Qu",
+                "code": "Dongcheng Qu",
+                "local_code": "东城区",
+                "name": "Dongcheng Qu",
+                "local_name": "东城区",
+                "locale": "zh-Hans",
+                "postal_code_pattern": null,
+                "has_children": false,
+                "children_count": 0
+            }
+        },
+        {
+            "id": "subdivision:get:cn-hk-pattern",
+            "op": "get",
+            "subdivision_id": "HK",
+            "parents": [
+                "CN"
+            ],
+            "expected": {
+                "country_code": "CN",
+                "parent_id": null,
+                "id": "HK",
+                "code": "Hong Kong",
+                "local_code": "香港",
+                "name": "Hong Kong",
+                "local_name": "香港",
+                "locale": "zh-Hans",
+                "postal_code_pattern": "999077",
+                "has_children": true,
+                "children_count": 3
+            }
+        },
+        {
+            "id": "subdivision:get:jp-13",
+            "op": "get",
+            "subdivision_id": "13",
+            "parents": [
+                "JP"
+            ],
+            "expected": {
+                "country_code": "JP",
+                "parent_id": null,
+                "id": "13",
+                "code": "Tokyo",
+                "local_code": "東京都",
+                "name": "Tokyo",
+                "local_name": "東京都",
+                "locale": "ja",
+                "postal_code_pattern": null,
+                "has_children": false,
+                "children_count": 0
+            }
+        },
+        {
+            "id": "subdivision:get:co-dc-pattern",
+            "op": "get",
+            "subdivision_id": "DC",
+            "parents": [
+                "CO"
+            ],
+            "expected": {
+                "country_code": "CO",
+                "parent_id": null,
+                "id": "DC",
+                "code": "DC",
+                "local_code": null,
+                "name": "Distrito Capital de Bogotá",
+                "local_name": null,
+                "locale": null,
+                "postal_code_pattern": "11\\d{4}",
+                "has_children": false,
+                "children_count": 0
+            }
+        },
+        {
+            "id": "subdivision:get:co-ant-pattern",
+            "op": "get",
+            "subdivision_id": "ANT",
+            "parents": [
+                "CO"
+            ],
+            "expected": {
+                "country_code": "CO",
+                "parent_id": null,
+                "id": "ANT",
+                "code": "ANT",
+                "local_code": null,
+                "name": "Antioquia",
+                "local_name": null,
+                "locale": null,
+                "postal_code_pattern": "05\\d{4}",
+                "has_children": false,
+                "children_count": 0
+            }
+        },
+        {
+            "id": "subdivision:get:es-m",
+            "op": "get",
+            "subdivision_id": "M",
+            "parents": [
+                "ES"
+            ],
+            "expected": {
+                "country_code": "ES",
+                "parent_id": null,
+                "id": "M",
+                "code": "Madrid",
+                "local_code": null,
+                "name": "Madrid",
+                "local_name": null,
+                "locale": null,
+                "postal_code_pattern": null,
+                "has_children": false,
+                "children_count": 0
+            }
+        },
+        {
+            "id": "subdivision:get:ca-qc",
+            "op": "get",
+            "subdivision_id": "QC",
+            "parents": [
+                "CA"
+            ],
+            "expected": {
+                "country_code": "CA",
+                "parent_id": null,
+                "id": "QC",
+                "code": "QC",
+                "local_code": "QC",
+                "name": "Quebec",
+                "local_name": "Québec",
+                "locale": "fr",
+                "postal_code_pattern": null,
+                "has_children": false,
+                "children_count": 0
+            }
+        },
+        {
+            "id": "subdivision:get:us-missing",
+            "op": "get",
+            "subdivision_id": "XX",
+            "parents": [
+                "US"
+            ],
+            "expected": null
+        },
+        {
+            "id": "subdivision:get:be-none",
+            "op": "get",
+            "subdivision_id": "BRU",
+            "parents": [
+                "BE"
+            ],
+            "expected": null
+        },
+        {
+            "id": "subdivision:list:us-en",
+            "op": "get_list",
+            "parents": [
+                "US"
+            ],
+            "locale": "en",
+            "count": 62,
+            "first_five": [
+                [
+                    "AL",
+                    "Alabama"
+                ],
+                [
+                    "AK",
+                    "Alaska"
+                ],
+                [
+                    "AS",
+                    "American Samoa"
+                ],
+                [
+                    "AZ",
+                    "Arizona"
+                ],
+                [
+                    "AR",
+                    "Arkansas"
+                ]
+            ],
+            "last_three": [
+                [
+                    "WV",
+                    "West Virginia"
+                ],
+                [
+                    "WI",
+                    "Wisconsin"
+                ],
+                [
+                    "WY",
+                    "Wyoming"
+                ]
+            ]
+        },
+        {
+            "id": "subdivision:list:jp-en",
+            "op": "get_list",
+            "parents": [
+                "JP"
+            ],
+            "locale": "en",
+            "count": 47,
+            "first_five": [
+                [
+                    "01",
+                    "Hokkaido"
+                ],
+                [
+                    "02",
+                    "Aomori"
+                ],
+                [
+                    "03",
+                    "Iwate"
+                ],
+                [
+                    "04",
+                    "Miyagi"
+                ],
+                [
+                    "05",
+                    "Akita"
+                ]
+            ],
+            "last_three": [
+                [
+                    "45",
+                    "Miyazaki"
+                ],
+                [
+                    "46",
+                    "Kagoshima"
+                ],
+                [
+                    "47",
+                    "Okinawa"
+                ]
+            ]
+        },
+        {
+            "id": "subdivision:list:jp-ja",
+            "op": "get_list",
+            "parents": [
+                "JP"
+            ],
+            "locale": "ja",
+            "count": 47,
+            "first_five": [
+                [
+                    "01",
+                    "北海道"
+                ],
+                [
+                    "02",
+                    "青森県"
+                ],
+                [
+                    "03",
+                    "岩手県"
+                ],
+                [
+                    "04",
+                    "宮城県"
+                ],
+                [
+                    "05",
+                    "秋田県"
+                ]
+            ],
+            "last_three": [
+                [
+                    "45",
+                    "宮崎県"
+                ],
+                [
+                    "46",
+                    "鹿児島県"
+                ],
+                [
+                    "47",
+                    "沖縄県"
+                ]
+            ]
+        },
+        {
+            "id": "subdivision:list:cn-en",
+            "op": "get_list",
+            "parents": [
+                "CN"
+            ],
+            "locale": "en",
+            "count": 34,
+            "first_five": [
+                [
+                    "AH",
+                    "Anhui Sheng"
+                ],
+                [
+                    "MO",
+                    "Macau"
+                ],
+                [
+                    "BJ",
+                    "Beijing Shi"
+                ],
+                [
+                    "CQ",
+                    "Chongqing Shi"
+                ],
+                [
+                    "FJ",
+                    "Fujian Sheng"
+                ]
+            ],
+            "last_three": [
+                [
+                    "XJ",
+                    "Xinjiang Weiwuerzizhiqu"
+                ],
+                [
+                    "YN",
+                    "Yunnan Sheng"
+                ],
+                [
+                    "ZJ",
+                    "Zhejiang Sheng"
+                ]
+            ]
+        },
+        {
+            "id": "subdivision:list:cn-zh-hans",
+            "op": "get_list",
+            "parents": [
+                "CN"
+            ],
+            "locale": "zh-Hans",
+            "count": 34,
+            "first_five": [
+                [
+                    "AH",
+                    "安徽省"
+                ],
+                [
+                    "MO",
+                    "澳门"
+                ],
+                [
+                    "BJ",
+                    "北京市"
+                ],
+                [
+                    "CQ",
+                    "重庆市"
+                ],
+                [
+                    "FJ",
+                    "福建省"
+                ]
+            ],
+            "last_three": [
+                [
+                    "XJ",
+                    "新疆"
+                ],
+                [
+                    "YN",
+                    "云南省"
+                ],
+                [
+                    "ZJ",
+                    "浙江省"
+                ]
+            ]
+        },
+        {
+            "id": "subdivision:list:cn-bj-zh-hans",
+            "op": "get_list",
+            "parents": [
+                "CN",
+                "BJ"
+            ],
+            "locale": "zh-Hans",
+            "count": 16,
+            "first_five": [
+                [
+                    "Changping Qu",
+                    "昌平区"
+                ],
+                [
+                    "Chaoyang Qu",
+                    "朝阳区"
+                ],
+                [
+                    "Daxing Qu",
+                    "大兴区"
+                ],
+                [
+                    "Dongcheng Qu",
+                    "东城区"
+                ],
+                [
+                    "Fangshan Qu",
+                    "房山区"
+                ]
+            ],
+            "last_three": [
+                [
+                    "Tongzhou Qu",
+                    "通州区"
+                ],
+                [
+                    "Xicheng Qu",
+                    "西城区"
+                ],
+                [
+                    "Yanqing Xian",
+                    "延庆县"
+                ]
+            ]
+        },
+        {
+            "id": "subdivision:list:br-ce-en",
+            "op": "get_list",
+            "parents": [
+                "BR",
+                "CE"
+            ],
+            "locale": "en",
+            "count": 184,
+            "first_five": [
+                [
+                    "Abaiara",
+                    "Abaiara"
+                ],
+                [
+                    "Acarape",
+                    "Acarape"
+                ],
+                [
+                    "Acaraú",
+                    "Acaraú"
+                ],
+                [
+                    "Acopiara",
+                    "Acopiara"
+                ],
+                [
+                    "Aiuaba",
+                    "Aiuaba"
+                ]
+            ],
+            "last_three": [
+                [
+                    "Varjota",
+                    "Varjota"
+                ],
+                [
+                    "Várzea Alegre",
+                    "Várzea Alegre"
+                ],
+                [
+                    "Viçosa do Ceará",
+                    "Viçosa do Ceará"
+                ]
+            ]
+        },
+        {
+            "id": "subdivision:list:be-empty",
+            "op": "get_list",
+            "parents": [
+                "BE"
+            ],
+            "locale": "en",
+            "count": 0,
+            "first_five": [],
+            "last_three": []
+        },
+        {
+            "id": "subdivision:updater:jp-tokyo",
+            "op": "update_value",
+            "country_code": "JP",
+            "value": "Tokyo",
+            "expected": "13"
+        },
+        {
+            "id": "subdivision:updater:es-madrid",
+            "op": "update_value",
+            "country_code": "ES",
+            "value": "Madrid",
+            "expected": "M"
+        },
+        {
+            "id": "subdivision:updater:in-or",
+            "op": "update_value",
+            "country_code": "IN",
+            "value": "OR",
+            "expected": "OD"
+        },
+        {
+            "id": "subdivision:updater:br-acu",
+            "op": "update_value",
+            "country_code": "BR",
+            "value": "Açu",
+            "expected": "Assú"
+        },
+        {
+            "id": "subdivision:updater:kr-seoul",
+            "op": "update_value",
+            "country_code": "KR",
+            "value": "Seoul",
+            "expected": "11"
+        },
+        {
+            "id": "subdivision:updater:us-unchanged",
+            "op": "update_value",
+            "country_code": "US",
+            "value": "CA",
+            "expected": "CA"
+        },
+        {
+            "id": "subdivision:updater:single-char",
+            "op": "update_value",
+            "country_code": "ES",
+            "value": "M",
+            "expected": "M"
+        },
+        {
+            "id": "subdivision:updater:unknown-country",
+            "op": "update_value",
+            "country_code": "BE",
+            "value": "Antwerpen",
+            "expected": "Antwerpen"
+        }
+    ]
+}

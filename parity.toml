@@ -5,7 +5,7 @@ schema = 1
 [upstream]
 package = "galahad/laravel-addressing"
 version = "4.0.0"
-commit = "38292f29022bd89cc3068a048badfec48517e260"     # the full commit SHA of that release
+commit = "38292f29022bd89cc3068a048badfec48517e260"
 license = "MIT"
 url = "https://github.com/glhd/laravel-addressing"
 
@@ -24,19 +24,366 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 255
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-15
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# =========================================================================
+# commerceguys/addressing v2.4.0 (core)
+# =========================================================================
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of galahad/laravel-addressing"
+id = "address.value-object"
+upstream = "CommerceGuys\\Addressing\\Address: 14 xAL fields with immutable with* mutators and default locale 'und'"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/src/tests.rs::address_builders_round_trip_all_fields",
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::formatters_match_php_fixtures",
+    "conformance/fixtures/formatters.json#formatter:default:be-html-en",
+]
+
+[[ability]]
+id = "locale.canonicalize"
+upstream = "CommerceGuys\\Addressing\\Locale::canonicalize(): normalises separators, language, script and region casing"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::locales_match_php_fixtures",
+    "conformance/fixtures/locales.json#locale:canonicalize:underscore-script",
+    "conformance/fixtures/locales.json#locale:canonicalize:nl-be",
+]
+
+[[ability]]
+id = "locale.aliases"
+upstream = "CommerceGuys\\Addressing\\Locale::replaceAlias(): maps legacy CLDR locale aliases"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::locales_match_php_fixtures",
+    "conformance/fixtures/locales.json#locale:alias:zh-cn",
+    "conformance/fixtures/locales.json#locale:alias:sh",
+]
+
+[[ability]]
+id = "locale.parent"
+upstream = "CommerceGuys\\Addressing\\Locale::getParent(): resolves CLDR parent locales including region overrides"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::locales_match_php_fixtures",
+    "conformance/fixtures/locales.json#locale:parent:en-be",
+    "conformance/fixtures/locales.json#locale:parent:hi-latn",
+]
+
+[[ability]]
+id = "locale.candidates"
+upstream = "CommerceGuys\\Addressing\\Locale::getCandidates(): builds deduplicated de-aliased fallback chains"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::locales_match_php_fixtures",
+    "conformance/fixtures/locales.json#locale:candidates:bs-cyrl-ba",
+    "conformance/fixtures/locales.json#locale:candidates:nl-be-with-fallback",
+]
+
+[[ability]]
+id = "locale.match"
+upstream = "CommerceGuys\\Addressing\\Locale::match() and Locale::matchCandidates(): exact and partial locale matching"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::locales_match_php_fixtures",
+    "conformance/fixtures/locales.json#locale:match:exact",
+    "conformance/fixtures/locales.json#locale:match-candidates:zh-cn-and-zh-hans",
+]
+
+[[ability]]
+id = "locale.resolve"
+upstream = "CommerceGuys\\Addressing\\Locale::resolve(): selects the first available candidate or throws UnknownLocaleException"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::locales_match_php_fixtures",
+    "conformance/fixtures/locales.json#locale:resolve:exact-fr-be",
+    "conformance/fixtures/locales.json#locale:resolve:unknown-no-fallback",
+]
+
+[[ability]]
+id = "country.get"
+upstream = "CommerceGuys\\Addressing\\Country\\CountryRepository::get(): looks up country metadata and localised name"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::countries_match_php_fixtures",
+    "conformance/fixtures/countries.json#country:get:be-nl",
+    "conformance/fixtures/countries.json#country:get:unknown-xx",
+]
+
+[[ability]]
+id = "country.get-all"
+upstream = "CommerceGuys\\Addressing\\Country\\CountryRepository::getAll(): returns all 256 countries in locale collation order"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::countries_match_php_fixtures",
+    "conformance/fixtures/countries.json#country:get-all:en-summary",
+]
+
+[[ability]]
+id = "country.get-list"
+upstream = "CommerceGuys\\Addressing\\Country\\CountryRepository::getList(): returns code => name pairs across 148 CLDR locales"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::countries_match_php_fixtures",
+    "conformance/fixtures/countries.json#country:list:en",
+    "conformance/fixtures/countries.json#country:list:fr-be",
+]
+
+[[ability]]
+id = "country.timezones"
+upstream = "CommerceGuys\\Addressing\\Country\\Country::getTimezones(): returns IANA timezones per country"
+status = "covered"
+core = false
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::countries_match_php_fixtures",
+    "conformance/fixtures/countries.json#country:get:be-en",
+    "conformance/fixtures/countries.json#country:get:de-timezones",
+]
+
+[[ability]]
+id = "address-format.get"
+upstream = "CommerceGuys\\Addressing\\AddressFormat\\AddressFormatRepository::get(): loads 200+ country formats with ZZ fallback"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::address_formats_match_php_fixtures",
+    "crates/laravel-rust-addressing-core/src/tests.rs::belgian_address_format_and_postal_codes",
+    "conformance/fixtures/address_formats.json#format:get:be",
+    "conformance/fixtures/address_formats.json#format:get:xx",
+]
+
+[[ability]]
+id = "address-format.get-all"
+upstream = "CommerceGuys\\Addressing\\AddressFormat\\AddressFormatRepository::getAll(): returns every defined country address format"
+status = "covered"
+core = false
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::address_formats_match_php_fixtures",
+    "crates/laravel-rust-addressing-core/src/tests.rs::embedded_postal_patterns_compile",
+    "conformance/fixtures/address_formats.json#format:get-all:summary",
+]
+
+[[ability]]
+id = "address-format.fields"
+upstream = "CommerceGuys\\Addressing\\AddressFormat\\AddressFormat: used/required/uppercase/subdivision fields, types, defaults, postal pattern and prefix"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::address_formats_match_php_fixtures",
+    "conformance/fixtures/address_formats.json#format:get:us",
+    "conformance/fixtures/address_formats.json#format:get:jp",
+]
+
+[[ability]]
+id = "address-format.helper"
+upstream = "CommerceGuys\\Addressing\\AddressFormat\\AddressFormatHelper::getGroupedFields() and getRequiredFields() with FieldOverrides"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::address_formats_match_php_fixtures",
+    "conformance/fixtures/address_formats.json#format:helper:grouped-fields-us",
+    "conformance/fixtures/address_formats.json#format:helper:grouped-fields-be-with-overrides",
+    "conformance/fixtures/address_formats.json#format:helper:required-fields-be-with-overrides",
+]
+
+[[ability]]
+id = "subdivision.get"
+upstream = "CommerceGuys\\Addressing\\Subdivision\\SubdivisionRepository::get(): hierarchical 1/2/3-level subdivision lookup with parent and children"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::subdivisions_match_php_fixtures",
+    "conformance/fixtures/subdivisions.json#subdivision:get:us-ca",
+    "conformance/fixtures/subdivisions.json#subdivision:get:br-ce-fortaleza",
+    "conformance/fixtures/subdivisions.json#subdivision:get:cn-bj-dongcheng",
+]
+
+[[ability]]
+id = "subdivision.get-all"
+upstream = "CommerceGuys\\Addressing\\Subdivision\\SubdivisionRepository::getAll(): lists all subdivisions for a parent path"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::subdivisions_match_php_fixtures",
+    "conformance/fixtures/subdivisions.json#subdivision:get:br-ce",
+    "conformance/fixtures/subdivisions.json#subdivision:get:be-none",
+]
+
+[[ability]]
+id = "subdivision.get-list"
+upstream = "CommerceGuys\\Addressing\\Subdivision\\SubdivisionRepository::getList(): returns Latin or local subdivision names by locale"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::subdivisions_match_php_fixtures",
+    "conformance/fixtures/subdivisions.json#subdivision:list:jp-ja",
+    "conformance/fixtures/subdivisions.json#subdivision:list:cn-zh-hans",
+]
+
+[[ability]]
+id = "subdivision.updater"
+upstream = "CommerceGuys\\Addressing\\Subdivision\\SubdivisionUpdater::updateValue() and getUpdateMap(): migrates legacy subdivision values"
+status = "covered"
+core = false
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::subdivisions_match_php_fixtures",
+    "conformance/fixtures/subdivisions.json#subdivision:updater:jp-tokyo",
+    "conformance/fixtures/subdivisions.json#subdivision:updater:br-acu",
+]
+
+[[ability]]
+id = "formatter.default"
+upstream = "CommerceGuys\\Addressing\\Formatter\\DefaultFormatter::format(): HTML and plain-text display formatting with local layouts and escaping"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::formatters_match_php_fixtures",
+    "crates/laravel-rust-addressing-core/src/tests.rs::belgian_display_format_in_four_locales",
+    "conformance/fixtures/formatters.json#formatter:default:be-html-en",
+    "conformance/fixtures/formatters.json#formatter:default:us-xss-html",
+    "conformance/fixtures/formatters.json#formatter:default:jp-local-html",
+]
+
+[[ability]]
+id = "formatter.postal-label"
+upstream = "CommerceGuys\\Addressing\\Formatter\\PostalLabelFormatter::format(): UPU domestic/international labels, uppercasing and postal prefixes"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::formatters_match_php_fixtures",
+    "conformance/fixtures/formatters.json#formatter:postal:be-domestic",
+    "conformance/fixtures/formatters.json#formatter:postal:be-from-fr",
+    "conformance/fixtures/formatters.json#formatter:postal:fi-from-be-prefix",
+]
+
+[[ability]]
+id = "postal-code.helper"
+upstream = "CommerceGuys\\Addressing\\PostalCodeHelper::match(): regex, exact list and numeric range include/exclude postal code matching"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::zones_match_php_fixtures",
+    "crates/laravel-rust-addressing-core/src/tests.rs::postal_ranges_compare_numeric_values_without_expansion",
+    "crates/laravel-rust-addressing-core/src/tests.rs::postal_regex_flags_and_slash_delimiters",
+    "conformance/fixtures/zones.json#postal-helper:range-match",
+    "conformance/fixtures/zones.json#postal-helper:regex-ci-match",
+]
+
+[[ability]]
+id = "zone.match"
+upstream = "CommerceGuys\\Addressing\\Zone\\Zone and ZoneTerritory: matches addresses against countries, subdivisions and postal code rules"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::zones_match_php_fixtures",
+    "crates/laravel-rust-addressing-core/src/tests.rs::benelux_and_brussels_zones",
+    "conformance/fixtures/zones.json#zone:benelux:be-match",
+    "conformance/fixtures/zones.json#zone:german-vat:at-6992-match",
+]
+
+[[ability]]
+id = "validator.country"
+upstream = "CommerceGuys\\Addressing\\Validator\\Constraints\\CountryConstraint: validates 2-letter CLDR country codes"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::validation_matches_php_fixtures",
+    "conformance/fixtures/validation.json#validation:country:be-valid",
+    "conformance/fixtures/validation.json#validation:country:xx-invalid",
+]
+
+[[ability]]
+id = "validator.address-format"
+upstream = "CommerceGuys\\Addressing\\Validator\\Constraints\\AddressFormatConstraint: validates required/unused fields, subdivisions and postal codes"
+status = "covered"
+core = true
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::validation_matches_php_fixtures",
+    "conformance/fixtures/validation.json#validation:address:be-valid",
+    "conformance/fixtures/validation.json#validation:address:co-subdivision-postal-mismatch",
+]
+
+# =========================================================================
+# galahad/laravel-addressing 4.0.0 (Laravel adapter)
+# =========================================================================
+
+[[ability]]
+id = "laravel.country"
+upstream = "Addressing::country($code, $locale) and countryOrFail(): case-insensitive country lookup"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.countries"
+upstream = "Addressing::countries($locale) and CountryCollection::toSelectArray(): localised country collection"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.country-lookup"
+upstream = "Addressing::countryByName($name) and findCountry($input): case-insensitive lookup by name or code"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.country-entity"
+upstream = "Country entity helpers: addressFormat, administrativeAreas, administrativeArea(OrFail/ByName), findAdministrativeArea, labels and is()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.subdivision-entity"
+upstream = "Subdivision/AdministrativeArea helpers: country, parent, postalCodePattern fallback, locale fallback, children, is() and toSelectArray()"
+status = "planned"
+core = false
+
+[[ability]]
+id = "laravel.rule.country"
+upstream = "Validation rules: country, country_code, country_name"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.rule.administrative-area"
+upstream = "Validation rules: administrative_area, administrative_area_code, administrative_area_name"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.rule.postal-code"
+upstream = "Validation rule: postal_code (with country and administrative area field resolution)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.routes"
+upstream = "JSON routes: GET /{prefix}/countries and GET /{prefix}/countries/{country_code}/administrative-areas"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.translations"
+upstream = "Validation messages in en and pt-br with :attribute and :type substitution"
+status = "planned"
+core = false
+
+[[ability]]
+id = "laravel.config"
+upstream = "Config addressing.routes.enabled (default true), addressing.routes.prefix (default 'galahad/addressing') and AddressingServiceProvider"
 status = "planned"
 core = true

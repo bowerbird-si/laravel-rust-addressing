@@ -1,0 +1,614 @@
+{
+    "cases": [
+        {
+            "id": "laravel:config:defaults",
+            "op": "config_defaults",
+            "expected": {
+                "routes": {
+                    "enabled": true,
+                    "prefix": "galahad/addressing"
+                }
+            }
+        },
+        {
+            "id": "laravel:translations:en",
+            "op": "translations",
+            "locale": "en",
+            "expected": {
+                "country": "The :attribute field is not a valid country.",
+                "country_name": "The :attribute field is not a valid country name.",
+                "country_code": "The :attribute field is not a valid country code.",
+                "administrative_area": "The :attribute field is not a valid :type.",
+                "administrative_area_code": "The :attribute field is not a valid :type code.",
+                "administrative_area_name": "The :attribute field is not a valid :type name.",
+                "postal_code": "The :attribute field does not seem to be a valid :type."
+            }
+        },
+        {
+            "id": "laravel:translations:pt-br",
+            "op": "translations",
+            "locale": "pt-br",
+            "expected": {
+                "country": "O campo :attribute não possui um nome de país válido.",
+                "country_name": "O campo :attribute não possui um nome de país válido.",
+                "country_code": "O campo :attribute não possui um código de país válido.",
+                "administrative_area": "O campo :attribute não possui uma área administrativa válida.",
+                "administrative_area_code": "O campo :attribute não possui um código válido de área administrativa.",
+                "administrative_area_name": "O campo :attribute não possui um nome válido de área administrativa.",
+                "postal_code": "O campo :attribute para não ter um código postal válido."
+            }
+        },
+        {
+            "id": "laravel:country:be-upper",
+            "op": "country",
+            "code": "BE",
+            "expected": {
+                "country_code": "BE",
+                "name": "Belgium",
+                "administrative_area_label": null,
+                "locality_label": "city",
+                "administrative_area_count": 0
+            }
+        },
+        {
+            "id": "laravel:country:be-lower",
+            "op": "country",
+            "code": "be",
+            "expected": {
+                "country_code": "BE",
+                "name": "Belgium",
+                "administrative_area_label": null,
+                "locality_label": "city",
+                "administrative_area_count": 0
+            }
+        },
+        {
+            "id": "laravel:country:us",
+            "op": "country",
+            "code": "US",
+            "expected": {
+                "country_code": "US",
+                "name": "United States",
+                "administrative_area_label": "state",
+                "locality_label": "city",
+                "administrative_area_count": 62
+            }
+        },
+        {
+            "id": "laravel:country:unknown-xx",
+            "op": "country",
+            "code": "XX",
+            "expected": null
+        },
+        {
+            "id": "laravel:country-or-fail:unknown-xx",
+            "op": "country_or_fail",
+            "code": "XX",
+            "expected": {
+                "ok": false,
+                "exception": "Galahad\\LaravelAddressing\\Exceptions\\CountryNotFoundException",
+                "message": "Unable to find country 'XX'."
+            }
+        },
+        {
+            "id": "laravel:country-by-name:belgium",
+            "op": "country_by_name",
+            "name": "Belgium",
+            "expected": "BE"
+        },
+        {
+            "id": "laravel:country-by-name:belgium-ci",
+            "op": "country_by_name",
+            "name": "bElGiUm",
+            "expected": "BE"
+        },
+        {
+            "id": "laravel:country-by-name:united-states",
+            "op": "country_by_name",
+            "name": "United States",
+            "expected": "US"
+        },
+        {
+            "id": "laravel:country-by-name:invalid",
+            "op": "country_by_name",
+            "name": "Nowhereland",
+            "expected": null
+        },
+        {
+            "id": "laravel:find-country:by-code",
+            "op": "find_country",
+            "input": "BE",
+            "expected": "BE"
+        },
+        {
+            "id": "laravel:find-country:by-name",
+            "op": "find_country",
+            "input": "Belgium",
+            "expected": "BE"
+        },
+        {
+            "id": "laravel:find-country:missing",
+            "op": "find_country",
+            "input": "ZZ",
+            "expected": null
+        },
+        {
+            "id": "laravel:country-entity:is",
+            "op": "country_is",
+            "expected": {
+                "us_is_us": true,
+                "us_is_be": false,
+                "us_is_null": false
+            }
+        },
+        {
+            "id": "laravel:admin-area:us-pa",
+            "op": "administrative_area",
+            "country_code": "US",
+            "code": "PA",
+            "expected": {
+                "code": "PA",
+                "name": "Pennsylvania",
+                "locale": "en"
+            }
+        },
+        {
+            "id": "laravel:admin-area:us-pa-lower",
+            "op": "administrative_area",
+            "country_code": "US",
+            "code": "pa",
+            "expected": {
+                "code": "PA",
+                "name": "Pennsylvania",
+                "locale": "en"
+            }
+        },
+        {
+            "id": "laravel:admin-area:us-missing",
+            "op": "administrative_area",
+            "country_code": "US",
+            "code": "XX",
+            "expected": null
+        },
+        {
+            "id": "laravel:admin-area:be-empty",
+            "op": "administrative_area",
+            "country_code": "BE",
+            "code": "BRU",
+            "expected": null
+        },
+        {
+            "id": "laravel:admin-area-or-fail:us-xx",
+            "op": "administrative_area_or_fail",
+            "country_code": "US",
+            "code": "XX",
+            "expected": {
+                "ok": false,
+                "exception": "Galahad\\LaravelAddressing\\Exceptions\\AdministrativeAreaNotFoundException",
+                "message": "Unable to find administrative area 'XX' in country 'US'."
+            }
+        },
+        {
+            "id": "laravel:admin-area-by-name:pennsylvania",
+            "op": "administrative_area_by_name",
+            "country_code": "US",
+            "name": "Pennsylvania",
+            "expected": "PA"
+        },
+        {
+            "id": "laravel:admin-area-by-name:pennsylvania-ci",
+            "op": "administrative_area_by_name",
+            "country_code": "US",
+            "name": "pennsylvania",
+            "expected": "PA"
+        },
+        {
+            "id": "laravel:admin-area-by-name:missing",
+            "op": "administrative_area_by_name",
+            "country_code": "US",
+            "name": "Atlantis",
+            "expected": null
+        },
+        {
+            "id": "laravel:find-admin-area:by-code",
+            "op": "find_administrative_area",
+            "country_code": "US",
+            "input": "CA",
+            "expected": "CA"
+        },
+        {
+            "id": "laravel:find-admin-area:by-name",
+            "op": "find_administrative_area",
+            "country_code": "US",
+            "input": "California",
+            "expected": "CA"
+        },
+        {
+            "id": "laravel:find-admin-area:missing",
+            "op": "find_administrative_area",
+            "country_code": "US",
+            "input": "Nope",
+            "expected": null
+        },
+        {
+            "id": "laravel:select-array:us-states",
+            "op": "to_select_array",
+            "country_code": "US",
+            "sample": {
+                "AL": "Alabama",
+                "CA": "California",
+                "PA": "Pennsylvania",
+                "WY": "Wyoming"
+            }
+        },
+        {
+            "id": "laravel:rule:country-code-valid-be",
+            "op": "validate",
+            "data": {
+                "country": "BE"
+            },
+            "rules": {
+                "country": "country_code"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:country-code-valid-lower",
+            "op": "validate",
+            "data": {
+                "country": "be"
+            },
+            "rules": {
+                "country": "country_code"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:country-code-invalid",
+            "op": "validate",
+            "data": {
+                "country": "ZZ"
+            },
+            "rules": {
+                "country": "country_code"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:rule:country-code-name-rejected",
+            "op": "validate",
+            "data": {
+                "country": "Belgium"
+            },
+            "rules": {
+                "country": "country_code"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:rule:country-name-valid-be",
+            "op": "validate",
+            "data": {
+                "country": "Belgium"
+            },
+            "rules": {
+                "country": "country_name"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:country-name-invalid",
+            "op": "validate",
+            "data": {
+                "country": "Belguim"
+            },
+            "rules": {
+                "country": "country_name"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:rule:country-loose-code",
+            "op": "validate",
+            "data": {
+                "country": "BE"
+            },
+            "rules": {
+                "country": "country"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:country-loose-name",
+            "op": "validate",
+            "data": {
+                "country": "Belgium"
+            },
+            "rules": {
+                "country": "country"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:country-loose-invalid",
+            "op": "validate",
+            "data": {
+                "country": "Nowhere"
+            },
+            "rules": {
+                "country": "country"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:rule:admin-area-code-valid",
+            "op": "validate",
+            "data": {
+                "country": "US",
+                "state": "PA"
+            },
+            "rules": {
+                "state": "administrative_area_code:country"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:admin-area-code-default-field",
+            "op": "validate",
+            "data": {
+                "country": "US",
+                "state": "CA"
+            },
+            "rules": {
+                "state": "administrative_area_code"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:admin-area-code-invalid",
+            "op": "validate",
+            "data": {
+                "country": "US",
+                "state": "XX"
+            },
+            "rules": {
+                "state": "administrative_area_code:country"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:rule:admin-area-code-country-without-areas",
+            "op": "validate",
+            "data": {
+                "country": "BE",
+                "state": "anything"
+            },
+            "rules": {
+                "state": "administrative_area_code:country"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:admin-area-name-valid",
+            "op": "validate",
+            "data": {
+                "country": "US",
+                "state": "Pennsylvania"
+            },
+            "rules": {
+                "state": "administrative_area_name:country"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:admin-area-name-invalid",
+            "op": "validate",
+            "data": {
+                "country": "US",
+                "state": "PA"
+            },
+            "rules": {
+                "state": "administrative_area_name:country"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:rule:admin-area-loose-code",
+            "op": "validate",
+            "data": {
+                "country": "US",
+                "state": "PA"
+            },
+            "rules": {
+                "state": "administrative_area:country"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:admin-area-loose-name",
+            "op": "validate",
+            "data": {
+                "country": "US",
+                "state": "Pennsylvania"
+            },
+            "rules": {
+                "state": "administrative_area:country"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:admin-area-loose-invalid",
+            "op": "validate",
+            "data": {
+                "country": "US",
+                "state": "Invalid"
+            },
+            "rules": {
+                "state": "administrative_area:country"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:rule:admin-area-missing-country",
+            "op": "validate",
+            "data": {
+                "state": "PA"
+            },
+            "rules": {
+                "state": "administrative_area:country"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:rule:postal-be-valid-1000",
+            "op": "validate",
+            "data": {
+                "country": "BE",
+                "postal_code": "1000"
+            },
+            "rules": {
+                "postal_code": "postal_code:country"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:postal-be-valid-8000",
+            "op": "validate",
+            "data": {
+                "country": "BE",
+                "postal_code": "8000"
+            },
+            "rules": {
+                "postal_code": "postal_code:country"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:postal-be-invalid-3-digits",
+            "op": "validate",
+            "data": {
+                "country": "BE",
+                "postal_code": "999"
+            },
+            "rules": {
+                "postal_code": "postal_code:country"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:rule:postal-be-invalid-alpha",
+            "op": "validate",
+            "data": {
+                "country": "BE",
+                "postal_code": "ABCD"
+            },
+            "rules": {
+                "postal_code": "postal_code:country"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:rule:postal-gb-valid",
+            "op": "validate",
+            "data": {
+                "country": "GB",
+                "postal_code": "SW1A 1AA"
+            },
+            "rules": {
+                "postal_code": "postal_code"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:postal-ie-empty-optional",
+            "op": "validate",
+            "data": {
+                "country": "IE",
+                "postal_code": ""
+            },
+            "rules": {
+                "postal_code": "postal_code"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:postal-us-valid",
+            "op": "validate",
+            "data": {
+                "country": "US",
+                "state": "CO",
+                "code": "80301"
+            },
+            "rules": {
+                "code": "postal_code:country,state"
+            },
+            "expected": true
+        },
+        {
+            "id": "laravel:rule:postal-missing-country",
+            "op": "validate",
+            "data": {
+                "postal_code": "1000"
+            },
+            "rules": {
+                "postal_code": "postal_code"
+            },
+            "expected": false
+        },
+        {
+            "id": "laravel:route:countries",
+            "op": "route_countries",
+            "status": 200,
+            "label": "Countries",
+            "options_sample": {
+                "BE": "Belgium",
+                "FR": "France",
+                "US": "United States"
+            }
+        },
+        {
+            "id": "laravel:route:admin-areas-us",
+            "op": "route_admin_areas",
+            "country_code": "us",
+            "status": 200,
+            "label": "States",
+            "response_country_code": "us",
+            "options_sample": {
+                "AL": "Alabama",
+                "CA": "California",
+                "WY": "Wyoming"
+            }
+        },
+        {
+            "id": "laravel:route:admin-areas-ca",
+            "op": "route_admin_areas",
+            "country_code": "ca",
+            "status": 200,
+            "label": "Provinces",
+            "response_country_code": "ca",
+            "options_sample": {
+                "ON": "Ontario",
+                "QC": "Quebec"
+            }
+        },
+        {
+            "id": "laravel:route:admin-areas-be-empty",
+            "op": "route_admin_areas",
+            "country_code": "be",
+            "status": 200,
+            "label": "States",
+            "response_country_code": "be",
+            "options_count": 0
+        },
+        {
+            "id": "laravel:route:admin-areas-unknown-404",
+            "op": "route_admin_areas_not_found",
+            "country_code": "xx",
+            "expected": {
+                "ok": false,
+                "exception": "Symfony\\Component\\HttpKernel\\Exception\\NotFoundHttpException",
+                "message": "No country found for code 'xx'"
+            }
+        }
+    ]
+}

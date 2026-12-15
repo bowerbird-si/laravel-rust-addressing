@@ -1,0 +1,14 @@
+{
+    "generator": "conformance/generate.sh",
+    "php": "8.5.12",
+    "packages": {
+        "commerceguys/addressing": "2.4.0",
+        "galahad/laravel-addressing": "4.0.0"
+    },
+    "upstream_commits": {
+        "commerceguys/addressing": "164051e14fde8e2805096035c83964f36af22e62",
+        "galahad/laravel-addressing": "38292f29022bd89cc3068a048badfec48517e260"
+    },
+    "format_version": 1,
+    "cases": 255
+}

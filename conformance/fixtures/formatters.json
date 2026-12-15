@@ -1,0 +1,590 @@
+{
+    "cases": [
+        {
+            "id": "formatter:default:be-html-en",
+            "formatter": "default",
+            "address": {
+                "country_code": "BE",
+                "organization": "Example Logistics NV",
+                "given_name": "Jane",
+                "family_name": "Van Placeholder",
+                "address_line1": "Voorbeeldstraat 42",
+                "address_line2": "Bus 3",
+                "postal_code": "1000",
+                "locality": "Brussel"
+            },
+            "options": [],
+            "expected": {
+                "ok": true,
+                "value": "<p translate=\"no\">\n<span class=\"organization\">Example Logistics NV</span><br>\n<span class=\"given-name\">Jane</span> <span class=\"family-name\">Van Placeholder</span><br>\n<span class=\"address-line1\">Voorbeeldstraat 42</span><br>\n<span class=\"address-line2\">Bus 3</span><br>\n<span class=\"postal-code\">1000</span> <span class=\"locality\">Brussel</span><br>\n<span class=\"country\">Belgium</span>\n</p>"
+            }
+        },
+        {
+            "id": "formatter:default:be-text-nl",
+            "formatter": "default",
+            "address": {
+                "country_code": "BE",
+                "organization": "Example Logistics NV",
+                "given_name": "Jane",
+                "family_name": "Van Placeholder",
+                "address_line1": "Voorbeeldstraat 42",
+                "address_line2": "Bus 3",
+                "postal_code": "1000",
+                "locality": "Brussel"
+            },
+            "options": {
+                "html": false,
+                "locale": "nl"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Example Logistics NV\nJane Van Placeholder\nVoorbeeldstraat 42\nBus 3\n1000 Brussel\nBelgië"
+            }
+        },
+        {
+            "id": "formatter:default:be-html-fr-be",
+            "formatter": "default",
+            "address": {
+                "country_code": "BE",
+                "address_line1": "Rue de l'Exemple 17",
+                "postal_code": "4000",
+                "locality": "Liège"
+            },
+            "options": {
+                "locale": "fr-BE"
+            },
+            "expected": {
+                "ok": true,
+                "value": "<p translate=\"no\">\n<span class=\"address-line1\">Rue de l&#039;Exemple 17</span><br>\n<span class=\"postal-code\">4000</span> <span class=\"locality\">Liège</span><br>\n<span class=\"country\">Belgique</span>\n</p>"
+            }
+        },
+        {
+            "id": "formatter:default:us-html-en",
+            "formatter": "default",
+            "address": {
+                "country_code": "US",
+                "given_name": "Alex",
+                "family_name": "Placeholder",
+                "organization": "Example Corp",
+                "address_line1": "123 Example Lane",
+                "locality": "Sampletown",
+                "administrative_area": "CA",
+                "postal_code": "94043"
+            },
+            "options": [],
+            "expected": {
+                "ok": true,
+                "value": "<p translate=\"no\">\n<span class=\"given-name\">Alex</span> <span class=\"family-name\">Placeholder</span><br>\n<span class=\"organization\">Example Corp</span><br>\n<span class=\"address-line1\">123 Example Lane</span><br>\n<span class=\"locality\">Sampletown</span>, <span class=\"administrative-area\">CA</span> <span class=\"postal-code\">94043</span><br>\n<span class=\"country\">United States</span>\n</p>"
+            }
+        },
+        {
+            "id": "formatter:default:us-text-fr",
+            "formatter": "default",
+            "address": {
+                "country_code": "US",
+                "given_name": "Alex",
+                "family_name": "Placeholder",
+                "organization": "Example Corp",
+                "address_line1": "123 Example Lane",
+                "locality": "Sampletown",
+                "administrative_area": "CA",
+                "postal_code": "94043"
+            },
+            "options": {
+                "html": false,
+                "locale": "fr"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Alex Placeholder\nExample Corp\n123 Example Lane\nSampletown, CA 94043\nÉtats-Unis"
+            }
+        },
+        {
+            "id": "formatter:default:us-custom-tag",
+            "formatter": "default",
+            "address": {
+                "country_code": "US",
+                "given_name": "Alex",
+                "family_name": "Placeholder",
+                "organization": "Example Corp",
+                "address_line1": "123 Example Lane",
+                "locality": "Sampletown",
+                "administrative_area": "CA",
+                "postal_code": "94043"
+            },
+            "options": {
+                "html_tag": "div",
+                "html_attributes": {
+                    "class": [
+                        "address",
+                        "postal"
+                    ],
+                    "translate": "no"
+                }
+            },
+            "expected": {
+                "ok": true,
+                "value": "<div class=\"address postal\" translate=\"no\">\n<span class=\"given-name\">Alex</span> <span class=\"family-name\">Placeholder</span><br>\n<span class=\"organization\">Example Corp</span><br>\n<span class=\"address-line1\">123 Example Lane</span><br>\n<span class=\"locality\">Sampletown</span>, <span class=\"administrative-area\">CA</span> <span class=\"postal-code\">94043</span><br>\n<span class=\"country\">United States</span>\n</div>"
+            }
+        },
+        {
+            "id": "formatter:default:us-partial-separators",
+            "formatter": "default",
+            "address": {
+                "country_code": "US",
+                "address_line1": "123 Example Lane",
+                "administrative_area": "CO"
+            },
+            "options": {
+                "html": false
+            },
+            "expected": {
+                "ok": true,
+                "value": "123 Example Lane\nCO\nUnited States"
+            }
+        },
+        {
+            "id": "formatter:default:us-xss-html",
+            "formatter": "default",
+            "address": {
+                "country_code": "US",
+                "given_name": "<script>alert(\"x\")</script>",
+                "family_name": "O'Placeholder & Co",
+                "address_line1": "100 <b>Example</b> Blvd",
+                "locality": "Testville",
+                "administrative_area": "NY",
+                "postal_code": "10001"
+            },
+            "options": {
+                "html": true
+            },
+            "expected": {
+                "ok": true,
+                "value": "<p translate=\"no\">\n<span class=\"given-name\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;</span> <span class=\"family-name\">O&#039;Placeholder &amp; Co</span><br>\n<span class=\"address-line1\">100 &lt;b&gt;Example&lt;/b&gt; Blvd</span><br>\n<span class=\"locality\">Testville</span>, <span class=\"administrative-area\">NY</span> <span class=\"postal-code\">10001</span><br>\n<span class=\"country\">United States</span>\n</p>"
+            }
+        },
+        {
+            "id": "formatter:default:us-xss-text",
+            "formatter": "default",
+            "address": {
+                "country_code": "US",
+                "given_name": "<script>alert(\"x\")</script>",
+                "family_name": "O'Placeholder & Co",
+                "address_line1": "100 <b>Example</b> Blvd",
+                "locality": "Testville",
+                "administrative_area": "NY",
+                "postal_code": "10001"
+            },
+            "options": {
+                "html": false
+            },
+            "expected": {
+                "ok": true,
+                "value": "alert(\"x\") O'Placeholder & Co\n100 Example Blvd\nTestville, NY 10001\nUnited States"
+            }
+        },
+        {
+            "id": "formatter:default:jp-latin-text",
+            "formatter": "default",
+            "address": {
+                "country_code": "JP",
+                "given_name": "Hana",
+                "family_name": "Example",
+                "address_line1": "1-2-3 Sample-cho",
+                "locality": "Chiyoda-ku",
+                "administrative_area": "13",
+                "postal_code": "100-0001",
+                "locale": "en"
+            },
+            "options": {
+                "html": false,
+                "locale": "en"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Example Hana\n1-2-3 Sample-cho\nChiyoda-ku, Tokyo\n100-0001\nJapan"
+            }
+        },
+        {
+            "id": "formatter:default:jp-local-html",
+            "formatter": "default",
+            "address": {
+                "country_code": "JP",
+                "given_name": "花子",
+                "family_name": "見本",
+                "address_line1": "見本町1-2-3",
+                "locality": "千代田区",
+                "administrative_area": "13",
+                "postal_code": "100-0001",
+                "locale": "ja"
+            },
+            "options": {
+                "html": true,
+                "locale": "ja"
+            },
+            "expected": {
+                "ok": true,
+                "value": "<p translate=\"no\">\n<span class=\"country\">日本</span><br>\n〒<span class=\"postal-code\">100-0001</span><br>\n<span class=\"administrative-area\">東京都</span><span class=\"locality\">千代田区</span><br>\n<span class=\"address-line1\">見本町1-2-3</span><br>\n<span class=\"family-name\">見本</span> <span class=\"given-name\">花子</span>\n</p>"
+            }
+        },
+        {
+            "id": "formatter:default:jp-local-text",
+            "formatter": "default",
+            "address": {
+                "country_code": "JP",
+                "given_name": "花子",
+                "family_name": "見本",
+                "address_line1": "見本町1-2-3",
+                "locality": "千代田区",
+                "administrative_area": "13",
+                "postal_code": "100-0001",
+                "locale": "ja"
+            },
+            "options": {
+                "html": false,
+                "locale": "ja"
+            },
+            "expected": {
+                "ok": true,
+                "value": "日本\n〒100-0001\n東京都千代田区\n見本町1-2-3\n見本 花子"
+            }
+        },
+        {
+            "id": "formatter:default:cn-local-text",
+            "formatter": "default",
+            "address": {
+                "country_code": "CN",
+                "given_name": "明",
+                "family_name": "示例",
+                "address_line1": "示例路88号",
+                "dependent_locality": "Dongcheng Qu",
+                "locality": "Beijing Shi",
+                "administrative_area": "BJ",
+                "postal_code": "100010",
+                "locale": "zh-Hans"
+            },
+            "options": {
+                "html": false,
+                "locale": "zh-Hans"
+            },
+            "expected": {
+                "ok": true,
+                "value": "中国\n100010\n北京市Beijing ShiDongcheng Qu\n示例路88号\n示例 明"
+            }
+        },
+        {
+            "id": "formatter:default:gb-text",
+            "formatter": "default",
+            "address": {
+                "country_code": "GB",
+                "given_name": "Sam",
+                "family_name": "Placeholder",
+                "address_line1": "10 Example Crescent",
+                "locality": "Sampleford",
+                "postal_code": "SW1A 1AA"
+            },
+            "options": {
+                "html": false,
+                "locale": "en"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Sam Placeholder\n10 Example Crescent\nSampleford\nSW1A 1AA\nUnited Kingdom"
+            }
+        },
+        {
+            "id": "formatter:postal:be-domestic",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "BE",
+                "organization": "Example Logistics NV",
+                "given_name": "Jane",
+                "family_name": "Van Placeholder",
+                "address_line1": "Voorbeeldstraat 42",
+                "address_line2": "Bus 3",
+                "postal_code": "1000",
+                "locality": "Brussel"
+            },
+            "options": {
+                "origin_country": "BE",
+                "locale": "nl"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Example Logistics NV\nJane Van Placeholder\nVoorbeeldstraat 42\nBus 3\n1000 BRUSSEL"
+            }
+        },
+        {
+            "id": "formatter:postal:be-from-us",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "BE",
+                "organization": "Example Logistics NV",
+                "given_name": "Jane",
+                "family_name": "Van Placeholder",
+                "address_line1": "Voorbeeldstraat 42",
+                "address_line2": "Bus 3",
+                "postal_code": "1000",
+                "locality": "Brussel"
+            },
+            "options": {
+                "origin_country": "US",
+                "locale": "en"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Example Logistics NV\nJane Van Placeholder\nVoorbeeldstraat 42\nBus 3\n1000 BRUSSEL\nBELGIUM"
+            }
+        },
+        {
+            "id": "formatter:postal:be-from-fr",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "BE",
+                "address_line1": "Rue de l'Exemple 17",
+                "postal_code": "4000",
+                "locality": "Liège"
+            },
+            "options": {
+                "origin_country": "FR",
+                "locale": "fr"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Rue de l'Exemple 17\n4000 LIÈGE\nBELGIQUE - BELGIUM"
+            }
+        },
+        {
+            "id": "formatter:postal:us-domestic",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "US",
+                "given_name": "Alex",
+                "family_name": "Placeholder",
+                "organization": "Example Corp",
+                "address_line1": "123 Example Lane",
+                "locality": "Sampletown",
+                "administrative_area": "CA",
+                "postal_code": "94043"
+            },
+            "options": {
+                "origin_country": "US",
+                "locale": "en"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Alex Placeholder\nExample Corp\n123 Example Lane\nSAMPLETOWN, CA 94043"
+            }
+        },
+        {
+            "id": "formatter:postal:us-from-fr",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "US",
+                "given_name": "Alex",
+                "family_name": "Placeholder",
+                "organization": "Example Corp",
+                "address_line1": "123 Example Lane",
+                "locality": "Sampletown",
+                "administrative_area": "CA",
+                "postal_code": "94043"
+            },
+            "options": {
+                "origin_country": "FR",
+                "locale": "fr"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Alex Placeholder\nExample Corp\n123 Example Lane\nSAMPLETOWN, CA 94043\nÉTATS-UNIS - UNITED STATES"
+            }
+        },
+        {
+            "id": "formatter:postal:us-from-be-nl",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "US",
+                "given_name": "Alex",
+                "family_name": "Placeholder",
+                "organization": "Example Corp",
+                "address_line1": "123 Example Lane",
+                "locality": "Sampletown",
+                "administrative_area": "CA",
+                "postal_code": "94043"
+            },
+            "options": {
+                "origin_country": "BE",
+                "locale": "nl"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Alex Placeholder\nExample Corp\n123 Example Lane\nSAMPLETOWN, CA 94043\nVERENIGDE STATEN - UNITED STATES"
+            }
+        },
+        {
+            "id": "formatter:postal:fr-from-be",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "FR",
+                "given_name": "Camille",
+                "family_name": "Exemple",
+                "address_line1": "12 Avenue de l'Exemple",
+                "postal_code": "75001",
+                "locality": "Paris"
+            },
+            "options": {
+                "origin_country": "BE",
+                "locale": "fr"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Camille Exemple\n12 Avenue de l'Exemple\n75001 PARIS\nFRANCE"
+            }
+        },
+        {
+            "id": "formatter:postal:ch-from-be-prefix",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "CH",
+                "given_name": "Robin",
+                "family_name": "Beispiel",
+                "address_line1": "Beispielweg 8",
+                "postal_code": "8001",
+                "locality": "Zürich"
+            },
+            "options": {
+                "origin_country": "BE",
+                "locale": "nl"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Robin Beispiel\nBeispielweg 8\n8001 Zürich\nZWITSERLAND - SWITZERLAND"
+            }
+        },
+        {
+            "id": "formatter:postal:fi-from-be-prefix",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "FI",
+                "given_name": "Aino",
+                "family_name": "Esimerkki",
+                "address_line1": "Esimerkkikatu 5",
+                "postal_code": "00100",
+                "locality": "Helsinki"
+            },
+            "options": {
+                "origin_country": "BE",
+                "locale": "en"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Aino Esimerkki\nEsimerkkikatu 5\nFI-00100 HELSINKI\nFINLAND"
+            }
+        },
+        {
+            "id": "formatter:postal:fi-domestic-no-prefix",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "FI",
+                "given_name": "Aino",
+                "family_name": "Esimerkki",
+                "address_line1": "Esimerkkikatu 5",
+                "postal_code": "00100",
+                "locality": "Helsinki"
+            },
+            "options": {
+                "origin_country": "FI",
+                "locale": "en"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Aino Esimerkki\nEsimerkkikatu 5\n00100 HELSINKI"
+            }
+        },
+        {
+            "id": "formatter:postal:gb-domestic-uppercase",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "GB",
+                "given_name": "Sam",
+                "family_name": "Placeholder",
+                "address_line1": "10 Example Crescent",
+                "locality": "Sampleford",
+                "postal_code": "SW1A 1AA"
+            },
+            "options": {
+                "origin_country": "GB",
+                "locale": "en"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Sam Placeholder\n10 Example Crescent\nSAMPLEFORD\nSW1A 1AA"
+            }
+        },
+        {
+            "id": "formatter:postal:jp-domestic-local",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "JP",
+                "given_name": "花子",
+                "family_name": "見本",
+                "address_line1": "見本町1-2-3",
+                "locality": "千代田区",
+                "administrative_area": "13",
+                "postal_code": "100-0001",
+                "locale": "ja"
+            },
+            "options": {
+                "origin_country": "JP",
+                "locale": "ja"
+            },
+            "expected": {
+                "ok": true,
+                "value": "〒100-0001\n東京都千代田区\n見本町1-2-3\n見本 花子"
+            }
+        },
+        {
+            "id": "formatter:postal:jp-international-en",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "JP",
+                "given_name": "Hana",
+                "family_name": "Example",
+                "address_line1": "1-2-3 Sample-cho",
+                "locality": "Chiyoda-ku",
+                "administrative_area": "13",
+                "postal_code": "100-0001",
+                "locale": "en"
+            },
+            "options": {
+                "origin_country": "BE",
+                "locale": "en"
+            },
+            "expected": {
+                "ok": true,
+                "value": "Example Hana\n1-2-3 Sample-cho\nChiyoda-ku, TOKYO\n100-0001\nJAPAN"
+            }
+        },
+        {
+            "id": "formatter:postal:missing-origin-error",
+            "formatter": "postal_label",
+            "address": {
+                "country_code": "BE",
+                "organization": "Example Logistics NV",
+                "given_name": "Jane",
+                "family_name": "Van Placeholder",
+                "address_line1": "Voorbeeldstraat 42",
+                "address_line2": "Bus 3",
+                "postal_code": "1000",
+                "locality": "Brussel"
+            },
+            "options": {
+                "locale": "en"
+            },
+            "expected": {
+                "ok": false,
+                "exception": "InvalidArgumentException",
+                "message": "The origin_country option can't be empty."
+            }
+        }
+    ]
+}

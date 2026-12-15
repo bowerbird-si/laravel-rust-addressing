@@ -1,0 +1,428 @@
+{
+    "cases": [
+        {
+            "id": "locale:canonicalize:empty",
+            "op": "canonicalize",
+            "input": "",
+            "expected": ""
+        },
+        {
+            "id": "locale:canonicalize:underscore-script",
+            "op": "canonicalize",
+            "input": "sr_rs_latn",
+            "expected": "sr-RS-Latn"
+        },
+        {
+            "id": "locale:canonicalize:mixed-case",
+            "op": "canonicalize",
+            "input": "EN_us",
+            "expected": "en-US"
+        },
+        {
+            "id": "locale:canonicalize:zh-hans-cn",
+            "op": "canonicalize",
+            "input": "zh_hans_cn",
+            "expected": "zh-Hans-CN"
+        },
+        {
+            "id": "locale:canonicalize:nl-be",
+            "op": "canonicalize",
+            "input": "nl_BE",
+            "expected": "nl-BE"
+        },
+        {
+            "id": "locale:canonicalize:fr-be",
+            "op": "canonicalize",
+            "input": "fr_be",
+            "expected": "fr-BE"
+        },
+        {
+            "id": "locale:canonicalize:es-419",
+            "op": "canonicalize",
+            "input": "es_419",
+            "expected": "es-419"
+        },
+        {
+            "id": "locale:alias:zh-cn",
+            "op": "replace_alias",
+            "input": "zh-CN",
+            "expected": "zh-Hans-CN"
+        },
+        {
+            "id": "locale:alias:zh-tw",
+            "op": "replace_alias",
+            "input": "zh-TW",
+            "expected": "zh-Hant-TW"
+        },
+        {
+            "id": "locale:alias:no",
+            "op": "replace_alias",
+            "input": "no",
+            "expected": "nb"
+        },
+        {
+            "id": "locale:alias:no-no",
+            "op": "replace_alias",
+            "input": "no-NO",
+            "expected": "nb-NO"
+        },
+        {
+            "id": "locale:alias:sh",
+            "op": "replace_alias",
+            "input": "sh",
+            "expected": "sr-Latn"
+        },
+        {
+            "id": "locale:alias:tl",
+            "op": "replace_alias",
+            "input": "tl",
+            "expected": "fil"
+        },
+        {
+            "id": "locale:alias:iw-il",
+            "op": "replace_alias",
+            "input": "iw-IL",
+            "expected": "he-IL"
+        },
+        {
+            "id": "locale:alias:sr-rs",
+            "op": "replace_alias",
+            "input": "sr-RS",
+            "expected": "sr-Cyrl-RS"
+        },
+        {
+            "id": "locale:alias:passthrough",
+            "op": "replace_alias",
+            "input": "fr-BE",
+            "expected": "fr-BE"
+        },
+        {
+            "id": "locale:parent:en-gb",
+            "op": "parent",
+            "input": "en-GB",
+            "expected": "en-001"
+        },
+        {
+            "id": "locale:parent:en-be",
+            "op": "parent",
+            "input": "en-BE",
+            "expected": "en-150"
+        },
+        {
+            "id": "locale:parent:en-150",
+            "op": "parent",
+            "input": "en-150",
+            "expected": "en-001"
+        },
+        {
+            "id": "locale:parent:es-mx",
+            "op": "parent",
+            "input": "es-MX",
+            "expected": "es-419"
+        },
+        {
+            "id": "locale:parent:pt-ao",
+            "op": "parent",
+            "input": "pt-AO",
+            "expected": "pt-PT"
+        },
+        {
+            "id": "locale:parent:hi-latn",
+            "op": "parent",
+            "input": "hi-Latn",
+            "expected": null
+        },
+        {
+            "id": "locale:parent:zh-hant",
+            "op": "parent",
+            "input": "zh-Hant",
+            "expected": null
+        },
+        {
+            "id": "locale:parent:zh-hant-mo",
+            "op": "parent",
+            "input": "zh-Hant-MO",
+            "expected": "zh-Hant-HK"
+        },
+        {
+            "id": "locale:parent:nb",
+            "op": "parent",
+            "input": "nb",
+            "expected": "no"
+        },
+        {
+            "id": "locale:parent:fr-be",
+            "op": "parent",
+            "input": "fr-BE",
+            "expected": "fr"
+        },
+        {
+            "id": "locale:parent:en",
+            "op": "parent",
+            "input": "en",
+            "expected": null
+        },
+        {
+            "id": "locale:candidates:bs-cyrl-ba",
+            "op": "candidates",
+            "locale": "bs-Cyrl-BA",
+            "fallback": null,
+            "expected": [
+                "bs-Cyrl-BA",
+                "bs-Cyrl"
+            ]
+        },
+        {
+            "id": "locale:candidates:sh-with-fallback",
+            "op": "candidates",
+            "locale": "sh",
+            "fallback": "en",
+            "expected": [
+                "sr-Latn",
+                "en"
+            ]
+        },
+        {
+            "id": "locale:candidates:en-be-with-fallback",
+            "op": "candidates",
+            "locale": "en-BE",
+            "fallback": "en",
+            "expected": [
+                "en-BE",
+                "en-150",
+                "en-001",
+                "en"
+            ]
+        },
+        {
+            "id": "locale:candidates:zh-cn-with-fallback",
+            "op": "candidates",
+            "locale": "zh-CN",
+            "fallback": "en",
+            "expected": [
+                "zh-Hans-CN",
+                "zh-Hans",
+                "zh",
+                "en"
+            ]
+        },
+        {
+            "id": "locale:candidates:nl-be-with-fallback",
+            "op": "candidates",
+            "locale": "nl-BE",
+            "fallback": "en",
+            "expected": [
+                "nl-BE",
+                "nl",
+                "en"
+            ]
+        },
+        {
+            "id": "locale:candidates:fr-be-with-fallback",
+            "op": "candidates",
+            "locale": "fr-BE",
+            "fallback": "en",
+            "expected": [
+                "fr-BE",
+                "fr",
+                "en"
+            ]
+        },
+        {
+            "id": "locale:match:exact",
+            "op": "match",
+            "first": "en-US",
+            "second": "en_us",
+            "expected": true
+        },
+        {
+            "id": "locale:match:different",
+            "op": "match",
+            "first": "en-US",
+            "second": "en-GB",
+            "expected": false
+        },
+        {
+            "id": "locale:match:empty",
+            "op": "match",
+            "first": "",
+            "second": "en",
+            "expected": false
+        },
+        {
+            "id": "locale:match-candidates:de-and-de-at",
+            "op": "match_candidates",
+            "first": "de",
+            "second": "de-AT",
+            "expected": true
+        },
+        {
+            "id": "locale:match-candidates:zh-cn-and-zh-hans",
+            "op": "match_candidates",
+            "first": "zh-CN",
+            "second": "zh-Hans",
+            "expected": true
+        },
+        {
+            "id": "locale:match-candidates:zh-hant-and-zh",
+            "op": "match_candidates",
+            "first": "zh-Hant",
+            "second": "zh",
+            "expected": false
+        },
+        {
+            "id": "locale:match-candidates:ja-and-ja-jp",
+            "op": "match_candidates",
+            "first": "ja",
+            "second": "ja-JP",
+            "expected": true
+        },
+        {
+            "id": "locale:match-candidates:en-and-fr",
+            "op": "match_candidates",
+            "first": "en",
+            "second": "fr",
+            "expected": false
+        },
+        {
+            "id": "locale:match-candidates:null",
+            "op": "match_candidates",
+            "first": null,
+            "second": "en",
+            "expected": false
+        },
+        {
+            "id": "locale:resolve:exact-fr-be",
+            "op": "resolve",
+            "available": [
+                "de",
+                "de-AT",
+                "en",
+                "en-001",
+                "fr",
+                "fr-BE",
+                "nl",
+                "zh",
+                "zh-Hant",
+                "zh-Hant-HK"
+            ],
+            "locale": "fr_be",
+            "fallback": "en",
+            "expected": {
+                "ok": true,
+                "value": "fr-BE"
+            }
+        },
+        {
+            "id": "locale:resolve:fallback-nl-be",
+            "op": "resolve",
+            "available": [
+                "de",
+                "de-AT",
+                "en",
+                "en-001",
+                "fr",
+                "fr-BE",
+                "nl",
+                "zh",
+                "zh-Hant",
+                "zh-Hant-HK"
+            ],
+            "locale": "nl-BE",
+            "fallback": "en",
+            "expected": {
+                "ok": true,
+                "value": "nl"
+            }
+        },
+        {
+            "id": "locale:resolve:en-be-to-en-001",
+            "op": "resolve",
+            "available": [
+                "de",
+                "de-AT",
+                "en",
+                "en-001",
+                "fr",
+                "fr-BE",
+                "nl",
+                "zh",
+                "zh-Hant",
+                "zh-Hant-HK"
+            ],
+            "locale": "en-BE",
+            "fallback": "en",
+            "expected": {
+                "ok": true,
+                "value": "en-001"
+            }
+        },
+        {
+            "id": "locale:resolve:zh-mo-to-zh-hant-hk",
+            "op": "resolve",
+            "available": [
+                "de",
+                "de-AT",
+                "en",
+                "en-001",
+                "fr",
+                "fr-BE",
+                "nl",
+                "zh",
+                "zh-Hant",
+                "zh-Hant-HK"
+            ],
+            "locale": "zh-MO",
+            "fallback": "en",
+            "expected": {
+                "ok": true,
+                "value": "zh-Hant-HK"
+            }
+        },
+        {
+            "id": "locale:resolve:unknown-uses-fallback",
+            "op": "resolve",
+            "available": [
+                "de",
+                "de-AT",
+                "en",
+                "en-001",
+                "fr",
+                "fr-BE",
+                "nl",
+                "zh",
+                "zh-Hant",
+                "zh-Hant-HK"
+            ],
+            "locale": "xx-YY",
+            "fallback": "en",
+            "expected": {
+                "ok": true,
+                "value": "en"
+            }
+        },
+        {
+            "id": "locale:resolve:unknown-no-fallback",
+            "op": "resolve",
+            "available": [
+                "de",
+                "de-AT",
+                "en",
+                "en-001",
+                "fr",
+                "fr-BE",
+                "nl",
+                "zh",
+                "zh-Hant",
+                "zh-Hant-HK"
+            ],
+            "locale": "xx-YY",
+            "fallback": null,
+            "expected": {
+                "ok": false,
+                "exception": "CommerceGuys\\Addressing\\Exception\\UnknownLocaleException",
+                "message": "xx-YY"
+            }
+        }
+    ]
+}

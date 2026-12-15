@@ -1,0 +1,320 @@
+{
+    "cases": [
+        {
+            "id": "postal-helper:exact-match",
+            "op": "postal_code_match",
+            "postal_code": "1000",
+            "include_rule": "1000, 2000, 8000",
+            "exclude_rule": "",
+            "expected": true
+        },
+        {
+            "id": "postal-helper:range-match",
+            "op": "postal_code_match",
+            "postal_code": "6992",
+            "include_rule": "6691, 6991:6993",
+            "exclude_rule": "",
+            "expected": true
+        },
+        {
+            "id": "postal-helper:range-miss",
+            "op": "postal_code_match",
+            "postal_code": "6994",
+            "include_rule": "6691, 6991:6993",
+            "exclude_rule": "",
+            "expected": false
+        },
+        {
+            "id": "postal-helper:exclude-hit",
+            "op": "postal_code_match",
+            "postal_code": "6992",
+            "include_rule": null,
+            "exclude_rule": "6691, 6991:6993",
+            "expected": false
+        },
+        {
+            "id": "postal-helper:exclude-miss",
+            "op": "postal_code_match",
+            "postal_code": "1010",
+            "include_rule": null,
+            "exclude_rule": "6691, 6991:6993",
+            "expected": true
+        },
+        {
+            "id": "postal-helper:regex-match",
+            "op": "postal_code_match",
+            "postal_code": "35123",
+            "include_rule": "/(35|38)[0-9]{3}/",
+            "exclude_rule": "",
+            "expected": true
+        },
+        {
+            "id": "postal-helper:regex-miss",
+            "op": "postal_code_match",
+            "postal_code": "28001",
+            "include_rule": "/(35|38)[0-9]{3}/",
+            "exclude_rule": "",
+            "expected": false
+        },
+        {
+            "id": "postal-helper:regex-ci-match",
+            "op": "postal_code_match",
+            "postal_code": "ze1 0aa",
+            "include_rule": "/ZE[0-9]/i",
+            "exclude_rule": "",
+            "expected": true
+        },
+        {
+            "id": "postal-helper:include-and-exclude",
+            "op": "postal_code_match",
+            "postal_code": "1000",
+            "include_rule": "1000:1999",
+            "exclude_rule": "1000",
+            "expected": false
+        },
+        {
+            "id": "postal-helper:empty-rules",
+            "op": "postal_code_match",
+            "postal_code": "8000",
+            "include_rule": "",
+            "exclude_rule": "",
+            "expected": true
+        },
+        {
+            "id": "zone:benelux:be-match",
+            "op": "zone_match",
+            "zone": {
+                "id": "benelux",
+                "label": "Benelux",
+                "territories": [
+                    {
+                        "country_code": "BE"
+                    },
+                    {
+                        "country_code": "NL"
+                    },
+                    {
+                        "country_code": "LU"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "BE",
+                "postal_code": "1000"
+            },
+            "expected": true
+        },
+        {
+            "id": "zone:benelux:fr-miss",
+            "op": "zone_match",
+            "zone": {
+                "id": "benelux",
+                "label": "Benelux",
+                "territories": [
+                    {
+                        "country_code": "BE"
+                    },
+                    {
+                        "country_code": "NL"
+                    },
+                    {
+                        "country_code": "LU"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "FR",
+                "postal_code": "75001"
+            },
+            "expected": false
+        },
+        {
+            "id": "zone:german-vat:de-match",
+            "op": "zone_match",
+            "zone": {
+                "id": "german_vat",
+                "label": "German VAT",
+                "territories": [
+                    {
+                        "country_code": "DE"
+                    },
+                    {
+                        "country_code": "AT",
+                        "included_postal_codes": "6691, 6991:6993"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "DE",
+                "postal_code": "10115"
+            },
+            "expected": true
+        },
+        {
+            "id": "zone:german-vat:at-6992-match",
+            "op": "zone_match",
+            "zone": {
+                "id": "german_vat",
+                "label": "German VAT",
+                "territories": [
+                    {
+                        "country_code": "DE"
+                    },
+                    {
+                        "country_code": "AT",
+                        "included_postal_codes": "6691, 6991:6993"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "AT",
+                "postal_code": "6992"
+            },
+            "expected": true
+        },
+        {
+            "id": "zone:german-vat:at-1010-miss",
+            "op": "zone_match",
+            "zone": {
+                "id": "german_vat",
+                "label": "German VAT",
+                "territories": [
+                    {
+                        "country_code": "DE"
+                    },
+                    {
+                        "country_code": "AT",
+                        "included_postal_codes": "6691, 6991:6993"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "AT",
+                "postal_code": "1010"
+            },
+            "expected": false
+        },
+        {
+            "id": "zone:austria-excl:at-6992-excluded",
+            "op": "zone_match",
+            "zone": {
+                "id": "austria_excl",
+                "label": "Austria (excluding Kleinwalsertal/Jungholz)",
+                "territories": [
+                    {
+                        "country_code": "AT",
+                        "excluded_postal_codes": "6691, 6991:6993"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "AT",
+                "postal_code": "6992"
+            },
+            "expected": false
+        },
+        {
+            "id": "zone:austria-excl:at-1010-match",
+            "op": "zone_match",
+            "zone": {
+                "id": "austria_excl",
+                "label": "Austria (excluding Kleinwalsertal/Jungholz)",
+                "territories": [
+                    {
+                        "country_code": "AT",
+                        "excluded_postal_codes": "6691, 6991:6993"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "AT",
+                "postal_code": "1010"
+            },
+            "expected": true
+        },
+        {
+            "id": "zone:us-west:ca-match",
+            "op": "zone_match",
+            "zone": {
+                "id": "us_west",
+                "label": "US West",
+                "territories": [
+                    {
+                        "country_code": "US",
+                        "administrative_area": "CA"
+                    },
+                    {
+                        "country_code": "US",
+                        "administrative_area": "NV"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "US",
+                "administrative_area": "CA"
+            },
+            "expected": true
+        },
+        {
+            "id": "zone:us-west:ny-miss",
+            "op": "zone_match",
+            "zone": {
+                "id": "us_west",
+                "label": "US West",
+                "territories": [
+                    {
+                        "country_code": "US",
+                        "administrative_area": "CA"
+                    },
+                    {
+                        "country_code": "US",
+                        "administrative_area": "NV"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "US",
+                "administrative_area": "NY"
+            },
+            "expected": false
+        },
+        {
+            "id": "zone:be-brussels:1000-match",
+            "op": "zone_match",
+            "zone": {
+                "id": "be_brussels",
+                "label": "Brussels Capital",
+                "territories": [
+                    {
+                        "country_code": "BE",
+                        "included_postal_codes": "1000:1299"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "BE",
+                "postal_code": "1000"
+            },
+            "expected": true
+        },
+        {
+            "id": "zone:be-brussels:8000-miss",
+            "op": "zone_match",
+            "zone": {
+                "id": "be_brussels",
+                "label": "Brussels Capital",
+                "territories": [
+                    {
+                        "country_code": "BE",
+                        "included_postal_codes": "1000:1299"
+                    }
+                ]
+            },
+            "address": {
+                "country_code": "BE",
+                "postal_code": "8000"
+            },
+            "expected": false
+        }
+    ]
+}

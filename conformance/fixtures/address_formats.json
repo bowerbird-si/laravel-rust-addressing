@@ -1,0 +1,1328 @@
+{
+    "cases": [
+        {
+            "id": "format:get:be",
+            "op": "get",
+            "country_code": "BE",
+            "expected": {
+                "country_code": "BE",
+                "locale": null,
+                "format": "%organization\n%givenName %familyName\n%addressLine1\n%addressLine2\n%addressLine3\n%postalCode %locality",
+                "local_format": null,
+                "used_fields": [
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "locality"
+                ],
+                "subdivision_data_fields": [],
+                "subdivision_depth": 0,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality"
+                ],
+                "default_values": [],
+                "administrative_area_type": null,
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{4}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:us",
+            "op": "get",
+            "country_code": "US",
+            "expected": {
+                "country_code": "US",
+                "locale": null,
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%locality, %administrativeArea %postalCode",
+                "local_format": null,
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea"
+                ],
+                "subdivision_depth": 1,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "administrativeArea",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality",
+                    "administrativeArea"
+                ],
+                "default_values": [],
+                "administrative_area_type": "state",
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "zip",
+                "postal_code_pattern": "(\\d{5})(?:[ \\-](\\d{4}))?",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:gb",
+            "op": "get",
+            "country_code": "GB",
+            "expected": {
+                "country_code": "GB",
+                "locale": null,
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%locality\n%administrativeArea\n%postalCode",
+                "local_format": null,
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea"
+                ],
+                "subdivision_depth": 1,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality",
+                    "postalCode"
+                ],
+                "default_values": [],
+                "administrative_area_type": "county",
+                "locality_type": "town_city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "GIR ?0AA|(?:(?:AB|AL|B|BA|BB|BD|BF|BH|BL|BN|BR|BS|BT|BX|CA|CB|CF|CH|CM|CO|CR|CT|CV|CW|DA|DD|DE|DG|DH|DL|DN|DT|DY|E|EC|EH|EN|EX|FK|FY|G|GL|GY|GU|HA|HD|HG|HP|HR|HS|HU|HX|IG|IM|IP|IV|JE|KA|KT|KW|KY|L|LA|LD|LE|LL|LN|LS|LU|M|ME|MK|ML|N|NE|NG|NN|NP|NR|NW|OL|OX|PA|PE|PH|PL|PO|PR|RG|RH|RM|S|SA|SE|SG|SK|SL|SM|SN|SO|SP|SR|SS|ST|SW|SY|TA|TD|TF|TN|TQ|TR|TS|TW|UB|W|WA|WC|WD|WF|WN|WR|WS|WV|YO|ZE)(?:\\d[\\dA-Z]? ?\\d[ABD-HJLN-UW-Z]{2}))|BFPO ?\\d{1,4}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:fr",
+            "op": "get",
+            "country_code": "FR",
+            "expected": {
+                "country_code": "FR",
+                "locale": null,
+                "format": "%organization\n%givenName %familyName\n%addressLine1\n%addressLine2\n%addressLine3\n%postalCode %locality %sortingCode",
+                "local_format": null,
+                "used_fields": [
+                    "locality",
+                    "postalCode",
+                    "sortingCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "locality"
+                ],
+                "subdivision_data_fields": [],
+                "subdivision_depth": 0,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality",
+                    "sortingCode"
+                ],
+                "default_values": [],
+                "administrative_area_type": null,
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{2} ?\\d{3}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:nl",
+            "op": "get",
+            "country_code": "NL",
+            "expected": {
+                "country_code": "NL",
+                "locale": null,
+                "format": "%organization\n%givenName %familyName\n%addressLine1\n%addressLine2\n%addressLine3\n%postalCode %locality",
+                "local_format": null,
+                "used_fields": [
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "locality"
+                ],
+                "subdivision_data_fields": [],
+                "subdivision_depth": 0,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality"
+                ],
+                "default_values": [],
+                "administrative_area_type": null,
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "[1-9]\\d{3} ?(?:[A-RT-Z][A-Z]|S[BCE-RT-Z])",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:de",
+            "op": "get",
+            "country_code": "DE",
+            "expected": {
+                "country_code": "DE",
+                "locale": null,
+                "format": "%organization\n%givenName %familyName\n%addressLine1\n%addressLine2\n%addressLine3\n%postalCode %locality",
+                "local_format": null,
+                "used_fields": [
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "locality"
+                ],
+                "subdivision_data_fields": [],
+                "subdivision_depth": 0,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality"
+                ],
+                "default_values": [],
+                "administrative_area_type": null,
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{5}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:lu",
+            "op": "get",
+            "country_code": "LU",
+            "expected": {
+                "country_code": "LU",
+                "locale": null,
+                "format": "%organization\n%givenName %familyName\n%addressLine1\n%addressLine2\n%addressLine3\n%postalCode %locality",
+                "local_format": null,
+                "used_fields": [
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "locality"
+                ],
+                "subdivision_data_fields": [],
+                "subdivision_depth": 0,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality"
+                ],
+                "default_values": [],
+                "administrative_area_type": null,
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{4}",
+                "postal_code_prefix": "L-"
+            }
+        },
+        {
+            "id": "format:get:ch",
+            "op": "get",
+            "country_code": "CH",
+            "expected": {
+                "country_code": "CH",
+                "locale": null,
+                "format": "%organization\n%givenName %familyName\n%addressLine1\n%addressLine2\n%addressLine3\n%postalCode %locality",
+                "local_format": null,
+                "used_fields": [
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "locality"
+                ],
+                "subdivision_data_fields": [],
+                "subdivision_depth": 0,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [],
+                "default_values": [],
+                "administrative_area_type": null,
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{4}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:jp",
+            "op": "get",
+            "country_code": "JP",
+            "expected": {
+                "country_code": "JP",
+                "locale": "ja",
+                "format": "%familyName %givenName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%locality, %administrativeArea\n%postalCode",
+                "local_format": "〒%postalCode\n%administrativeArea%locality\n%addressLine1\n%addressLine2\n%addressLine3\n%organization\n%familyName %givenName",
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea"
+                ],
+                "subdivision_depth": 1,
+                "required_fields": [
+                    "addressLine1",
+                    "administrativeArea",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "administrativeArea"
+                ],
+                "default_values": [],
+                "administrative_area_type": "prefecture",
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{3}-?\\d{4}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:cn",
+            "op": "get",
+            "country_code": "CN",
+            "expected": {
+                "country_code": "CN",
+                "locale": "zh-Hans",
+                "format": "%familyName %givenName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%dependentLocality\n%locality\n%administrativeArea, %postalCode",
+                "local_format": "%postalCode\n%administrativeArea%locality%dependentLocality\n%addressLine1\n%addressLine2\n%addressLine3\n%organization\n%familyName %givenName",
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality"
+                ],
+                "subdivision_depth": 3,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "administrativeArea",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "administrativeArea"
+                ],
+                "default_values": [],
+                "administrative_area_type": "province",
+                "locality_type": "city",
+                "dependent_locality_type": "district",
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{6}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:kr",
+            "op": "get",
+            "country_code": "KR",
+            "expected": {
+                "country_code": "KR",
+                "locale": "ko",
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%dependentLocality\n%locality\n%administrativeArea\n%postalCode",
+                "local_format": "%administrativeArea %locality%dependentLocality\n%addressLine1\n%addressLine2\n%addressLine3\n%organization\n%givenName %familyName\n%postalCode",
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality"
+                ],
+                "subdivision_depth": 3,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "administrativeArea",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "postalCode"
+                ],
+                "default_values": [],
+                "administrative_area_type": "do_si",
+                "locality_type": "city",
+                "dependent_locality_type": "district",
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{5}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:tw",
+            "op": "get",
+            "country_code": "TW",
+            "expected": {
+                "country_code": "TW",
+                "locale": "zh-Hant",
+                "format": "%familyName %givenName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%locality, %administrativeArea %postalCode",
+                "local_format": "%postalCode\n%administrativeArea%locality\n%addressLine1\n%addressLine2\n%addressLine3\n%organization\n%familyName %givenName",
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_depth": 2,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "administrativeArea",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality"
+                ],
+                "default_values": [],
+                "administrative_area_type": "county",
+                "locality_type": "district",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{3}(?:\\d{2,3})?",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:br",
+            "op": "get",
+            "country_code": "BR",
+            "expected": {
+                "country_code": "BR",
+                "locale": null,
+                "format": "%organization\n%givenName %familyName\n%addressLine1\n%addressLine2\n%addressLine3\n%dependentLocality\n%locality-%administrativeArea\n%postalCode",
+                "local_format": null,
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_depth": 2,
+                "required_fields": [
+                    "addressLine1",
+                    "administrativeArea",
+                    "locality",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality",
+                    "administrativeArea"
+                ],
+                "default_values": [],
+                "administrative_area_type": "state",
+                "locality_type": "city",
+                "dependent_locality_type": "neighborhood",
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{5}-?\\d{3}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:ca",
+            "op": "get",
+            "country_code": "CA",
+            "expected": {
+                "country_code": "CA",
+                "locale": null,
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%locality %administrativeArea %postalCode",
+                "local_format": null,
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea"
+                ],
+                "subdivision_depth": 1,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "administrativeArea",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "locality",
+                    "familyName",
+                    "givenName",
+                    "organization",
+                    "administrativeArea",
+                    "postalCode"
+                ],
+                "default_values": [],
+                "administrative_area_type": "province",
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "[ABCEGHJKLMNPRSTVXY]\\d[ABCEGHJ-NPRSTV-Z] ?\\d[ABCEGHJ-NPRSTV-Z]\\d",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:co",
+            "op": "get",
+            "country_code": "CO",
+            "expected": {
+                "country_code": "CO",
+                "locale": null,
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%dependentLocality\n%locality, %administrativeArea, %postalCode",
+                "local_format": null,
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea"
+                ],
+                "subdivision_depth": 1,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "administrativeArea",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality"
+                ],
+                "default_values": [],
+                "administrative_area_type": "department",
+                "locality_type": "city",
+                "dependent_locality_type": "neighborhood",
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{6}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:ie",
+            "op": "get",
+            "country_code": "IE",
+            "expected": {
+                "country_code": "IE",
+                "locale": null,
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%dependentLocality\n%locality\n%administrativeArea\n%postalCode",
+                "local_format": null,
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "dependentLocality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea"
+                ],
+                "subdivision_depth": 1,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality"
+                ],
+                "default_values": [],
+                "administrative_area_type": "county",
+                "locality_type": "city",
+                "dependent_locality_type": "townland",
+                "postal_code_type": "eircode",
+                "postal_code_pattern": "[\\dA-Z]{3} ?[\\dA-Z]{4}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:au",
+            "op": "get",
+            "country_code": "AU",
+            "expected": {
+                "country_code": "AU",
+                "locale": null,
+                "format": "%organization\n%givenName %familyName\n%addressLine1\n%addressLine2\n%addressLine3\n%locality %administrativeArea %postalCode",
+                "local_format": null,
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea"
+                ],
+                "subdivision_depth": 1,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "administrativeArea",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality",
+                    "administrativeArea"
+                ],
+                "default_values": [],
+                "administrative_area_type": "state",
+                "locality_type": "suburb",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{4}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:in",
+            "op": "get",
+            "country_code": "IN",
+            "expected": {
+                "country_code": "IN",
+                "locale": null,
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%locality %postalCode\n%administrativeArea",
+                "local_format": null,
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea"
+                ],
+                "subdivision_depth": 1,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "administrativeArea",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality"
+                ],
+                "default_values": [],
+                "administrative_area_type": "state",
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "pin",
+                "postal_code_pattern": "\\d{6}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:es",
+            "op": "get",
+            "country_code": "ES",
+            "expected": {
+                "country_code": "ES",
+                "locale": null,
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%postalCode %locality %administrativeArea",
+                "local_format": null,
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea"
+                ],
+                "subdivision_depth": 1,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "administrativeArea",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality",
+                    "administrativeArea"
+                ],
+                "default_values": [],
+                "administrative_area_type": "province",
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{5}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:it",
+            "op": "get",
+            "country_code": "IT",
+            "expected": {
+                "country_code": "IT",
+                "locale": null,
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%postalCode %locality %administrativeArea",
+                "local_format": null,
+                "used_fields": [
+                    "administrativeArea",
+                    "locality",
+                    "postalCode",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "administrativeArea",
+                    "locality"
+                ],
+                "subdivision_data_fields": [
+                    "administrativeArea"
+                ],
+                "subdivision_depth": 1,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "administrativeArea",
+                    "postalCode",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality",
+                    "administrativeArea"
+                ],
+                "default_values": [],
+                "administrative_area_type": "province",
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": "postal",
+                "postal_code_pattern": "\\d{5}",
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:zz",
+            "op": "get",
+            "country_code": "ZZ",
+            "expected": {
+                "country_code": "ZZ",
+                "locale": null,
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%locality",
+                "local_format": null,
+                "used_fields": [
+                    "locality",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "locality"
+                ],
+                "subdivision_data_fields": [],
+                "subdivision_depth": 0,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality"
+                ],
+                "default_values": [],
+                "administrative_area_type": null,
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": null,
+                "postal_code_pattern": null,
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get:xx",
+            "op": "get",
+            "country_code": "XX",
+            "expected": {
+                "country_code": "XX",
+                "locale": null,
+                "format": "%givenName %familyName\n%organization\n%addressLine1\n%addressLine2\n%addressLine3\n%locality",
+                "local_format": null,
+                "used_fields": [
+                    "locality",
+                    "addressLine1",
+                    "addressLine2",
+                    "addressLine3",
+                    "organization",
+                    "givenName",
+                    "familyName"
+                ],
+                "used_subdivision_fields": [
+                    "locality"
+                ],
+                "subdivision_data_fields": [],
+                "subdivision_depth": 0,
+                "required_fields": [
+                    "addressLine1",
+                    "locality",
+                    "givenName",
+                    "familyName"
+                ],
+                "uppercase_fields": [
+                    "locality"
+                ],
+                "default_values": [],
+                "administrative_area_type": null,
+                "locality_type": "city",
+                "dependent_locality_type": null,
+                "postal_code_type": null,
+                "postal_code_pattern": null,
+                "postal_code_prefix": null
+            }
+        },
+        {
+            "id": "format:get-all:summary",
+            "op": "get_all_summary",
+            "count": 206,
+            "codes": [
+                "AC",
+                "AD",
+                "AE",
+                "AF",
+                "AG",
+                "AI",
+                "AL",
+                "AM",
+                "AR",
+                "AS",
+                "AT",
+                "AU",
+                "AX",
+                "AZ",
+                "BA",
+                "BB",
+                "BD",
+                "BE",
+                "BF",
+                "BG",
+                "BH",
+                "BJ",
+                "BL",
+                "BM",
+                "BN",
+                "BO",
+                "BR",
+                "BS",
+                "BT",
+                "BY",
+                "CA",
+                "CC",
+                "CH",
+                "CI",
+                "CL",
+                "CN",
+                "CO",
+                "CR",
+                "CU",
+                "CV",
+                "CX",
+                "CY",
+                "CZ",
+                "DE",
+                "DK",
+                "DO",
+                "DZ",
+                "EC",
+                "EE",
+                "EG",
+                "EH",
+                "ES",
+                "ET",
+                "FI",
+                "FK",
+                "FM",
+                "FO",
+                "FR",
+                "GB",
+                "GE",
+                "GF",
+                "GG",
+                "GI",
+                "GL",
+                "GN",
+                "GP",
+                "GR",
+                "GS",
+                "GT",
+                "GU",
+                "GW",
+                "HK",
+                "HM",
+                "HN",
+                "HR",
+                "HT",
+                "HU",
+                "ID",
+                "IE",
+                "IL",
+                "IM",
+                "IN",
+                "IO",
+                "IQ",
+                "IR",
+                "IS",
+                "IT",
+                "JE",
+                "JM",
+                "JO",
+                "JP",
+                "KE",
+                "KG",
+                "KH",
+                "KI",
+                "KM",
+                "KN",
+                "KP",
+                "KR",
+                "KW",
+                "KY",
+                "KZ",
+                "LA",
+                "LB",
+                "LI",
+                "LK",
+                "LR",
+                "LS",
+                "LT",
+                "LU",
+                "LV",
+                "MA",
+                "MC",
+                "MD",
+                "ME",
+                "MF",
+                "MG",
+                "MH",
+                "MK",
+                "MM",
+                "MN",
+                "MO",
+                "MP",
+                "MQ",
+                "MR",
+                "MT",
+                "MU",
+                "MV",
+                "MW",
+                "MX",
+                "MY",
+                "MZ",
+                "NA",
+                "NC",
+                "NE",
+                "NF",
+                "NG",
+                "NI",
+                "NL",
+                "NO",
+                "NP",
+                "NR",
+                "NZ",
+                "OM",
+                "PA",
+                "PE",
+                "PF",
+                "PG",
+                "PH",
+                "PK",
+                "PL",
+                "PM",
+                "PN",
+                "PR",
+                "PT",
+                "PW",
+                "PY",
+                "QA",
+                "RE",
+                "RO",
+                "RS",
+                "RU",
+                "RW",
+                "SA",
+                "SC",
+                "SD",
+                "SE",
+                "SG",
+                "SH",
+                "SI",
+                "SJ",
+                "SK",
+                "SM",
+                "SN",
+                "SO",
+                "SR",
+                "SV",
+                "SY",
+                "SZ",
+                "TA",
+                "TC",
+                "TH",
+                "TJ",
+                "TM",
+                "TN",
+                "TR",
+                "TV",
+                "TW",
+                "TZ",
+                "UA",
+                "UM",
+                "US",
+                "UY",
+                "UZ",
+                "VA",
+                "VC",
+                "VE",
+                "VG",
+                "VI",
+                "VN",
+                "WF",
+                "XK",
+                "YT",
+                "ZA",
+                "ZM",
+                "ZW"
+            ]
+        },
+        {
+            "id": "format:helper:grouped-fields-us",
+            "op": "grouped_fields",
+            "country_code": "US",
+            "overrides": null,
+            "expected": [
+                [
+                    "givenName",
+                    "familyName"
+                ],
+                [
+                    "organization"
+                ],
+                [
+                    "addressLine1"
+                ],
+                [
+                    "addressLine2"
+                ],
+                [
+                    "addressLine3"
+                ],
+                [
+                    "locality",
+                    "administrativeArea",
+                    "postalCode"
+                ]
+            ]
+        },
+        {
+            "id": "format:helper:grouped-fields-be-with-overrides",
+            "op": "grouped_fields",
+            "country_code": "BE",
+            "overrides": {
+                "organization": "required",
+                "addressLine2": "hidden",
+                "addressLine3": "hidden",
+                "postalCode": "optional"
+            },
+            "expected": [
+                [
+                    "organization"
+                ],
+                [
+                    "givenName",
+                    "familyName"
+                ],
+                [
+                    "addressLine1"
+                ],
+                [
+                    "postalCode",
+                    "locality"
+                ]
+            ]
+        },
+        {
+            "id": "format:helper:required-fields-be-with-overrides",
+            "op": "required_fields",
+            "country_code": "BE",
+            "overrides": {
+                "organization": "required",
+                "addressLine2": "hidden",
+                "addressLine3": "hidden",
+                "postalCode": "optional"
+            },
+            "expected": [
+                "addressLine1",
+                "locality",
+                "givenName",
+                "familyName",
+                "organization"
+            ]
+        }
+    ]
+}

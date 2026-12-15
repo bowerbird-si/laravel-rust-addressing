@@ -1,0 +1,64 @@
+{
+    "generator": "scripts/generate-data.php",
+    "php": "8.5.12",
+    "upstream": {
+        "package": "commerceguys/addressing",
+        "version": "2.4.0",
+        "commit": "164051e14fde8e2805096035c83964f36af22e62",
+        "url": "https://github.com/commerceguys/addressing",
+        "license": "MIT"
+    },
+    "datasets": {
+        "countries": {
+            "source": "Unicode CLDR v48 via commerceguys/addressing v2.4.0",
+            "license": "Unicode-3.0",
+            "timezones_source": "IANA Time Zone Database via PHP 8.5.12",
+            "timezones_license": "Public Domain",
+            "country_count": 256,
+            "locale_count": 148,
+            "artifact": {
+                "file": "countries.json.gz",
+                "bytes_gz": 205586,
+                "bytes_json": 981530,
+                "sha256_gz": "11d8195b12567cdf510c8fee5b7fb6d873095261f91896e04cabc40ed9cf8cc7",
+                "sha256_json": "cb700fc2a597b97e14db6a6c04acd75a1daea32c8213dcbc0605dccc9a7902f3"
+            }
+        },
+        "address_formats": {
+            "source": "Google Address Data Service via commerceguys/addressing v2.4.0",
+            "license": "CC-BY-4.0",
+            "format_count": 206,
+            "artifact": {
+                "file": "address_formats.json.gz",
+                "bytes_gz": 3579,
+                "bytes_json": 53390,
+                "sha256_gz": "911027055a6a5a35dfdbccc5390e291fc6877ff4afe9f6a980a77bef29687965",
+                "sha256_json": "8de3860622be47b05eafe5ec6c4f16c1aec2d9db844e60445d8030797c714455"
+            }
+        },
+        "subdivisions": {
+            "source": "Google Address Data Service via commerceguys/addressing v2.4.0",
+            "license": "CC-BY-4.0",
+            "group_count": 549,
+            "artifact": {
+                "file": "subdivisions.json.gz",
+                "bytes_gz": 110679,
+                "bytes_json": 493072,
+                "sha256_gz": "4ba83b8997098d44193a08c40800e000ac34cff884623b245b602e7b258f2060",
+                "sha256_json": "c52a5584e8e5a236833a6cd7042a16a1ef99048b7aca25aad26d43e10db13823"
+            }
+        },
+        "subdivision_updates": {
+            "source": "commerceguys/addressing v2.4.0 SubdivisionUpdater",
+            "license": "MIT",
+            "country_count": 39,
+            "artifact": {
+                "file": "subdivision_updates.json.gz",
+                "bytes_gz": 11134,
+                "bytes_json": 26303,
+                "sha256_gz": "66a69108cab4203282c74f757898c5bc6d41e388dd98c1bbb9927d4a56d8a0f3",
+                "sha256_json": "f3fdcadd4191ef95cc2c8e5c2d31f7bc6543347a212a4bff3f1d6c656fa3e798"
+            }
+        }
+    }
+}
