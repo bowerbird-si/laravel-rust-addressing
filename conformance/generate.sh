@@ -15,7 +15,8 @@ composer install --no-interaction --no-progress --quiet
 php generate.php
 
 php -r '
-$outDir = $argv[1];
+$root = $argv[1];
+$outDir = $root . "/conformance/fixtures";
 $files = glob($outDir . "/*.json");
 sort($files);
 $total = 0;
@@ -26,12 +27,37 @@ foreach ($files as $file) {
     $decoded = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
     $total += count($decoded["cases"] ?? []);
 }
+$lockVersions = static function (string $lockPath, array $names): array {
+    $lock = json_decode(file_get_contents($lockPath), true, 512, JSON_THROW_ON_ERROR);
+    $found = [];
+    foreach ($lock["packages"] ?? [] as $pkg) {
+        if (in_array($pkg["name"], $names, true)) {
+            $found[$pkg["name"]] = ltrim((string) $pkg["version"], "v");
+        }
+    }
+    ksort($found);
+    return $found;
+};
+$coreOracle = $lockVersions($root . "/conformance/php/composer.lock", [
+    "commerceguys/addressing",
+    "symfony/validator",
+]);
+$laravelOracle = $lockVersions($root . "/conformance/php-laravel/composer.lock", [
+    "commerceguys/addressing",
+    "galahad/laravel-addressing",
+    "illuminate/routing",
+    "illuminate/validation",
+]);
 $manifest = [
     "generator" => "conformance/generate.sh",
     "php" => PHP_VERSION,
     "packages" => [
-        "commerceguys/addressing" => "2.4.0",
-        "galahad/laravel-addressing" => "4.0.0",
+        "commerceguys/addressing" => $coreOracle["commerceguys/addressing"] ?? "2.4.0",
+        "galahad/laravel-addressing" => $laravelOracle["galahad/laravel-addressing"] ?? "4.0.0",
+    ],
+    "oracles" => [
+        "core" => $coreOracle,
+        "laravel" => $laravelOracle,
     ],
     "upstream_commits" => [
         "commerceguys/addressing" => "164051e14fde8e2805096035c83964f36af22e62",
@@ -45,4 +71,4 @@ file_put_contents(
     json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n"
 );
 echo "manifest written: {$total} cases\n";
-' "$ROOT/conformance/fixtures"
+' "$ROOT"

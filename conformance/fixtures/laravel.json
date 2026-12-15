@@ -598,7 +598,8 @@
             "status": 200,
             "label": "States",
             "response_country_code": "be",
-            "options_count": 0
+            "options_count": 0,
+            "options_json": "[]"
         },
         {
             "id": "laravel:route:admin-areas-unknown-404",

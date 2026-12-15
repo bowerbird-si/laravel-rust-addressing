@@ -285,7 +285,7 @@ fn strip_tags(value: &str) -> String {
 }
 
 fn skip_comment(characters: &mut impl Iterator<Item = char>) {
-    let mut hyphens = 0;
+    let mut hyphens = 2;
     for character in characters.skip(3) {
         if character == '>' && hyphens >= 2 {
             break;

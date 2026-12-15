@@ -135,6 +135,21 @@ fn address_builders_round_trip_all_fields() {
         .with_additional_name("Alex")
         .with_family_name("Van Placeholder")
         .with_locale("nl-BE");
+    assert_eq!(address.country_code(), "BE");
+    assert_eq!(address.administrative_area(), "Area");
+    assert_eq!(address.locality(), "Locality");
+    assert_eq!(address.dependent_locality(), "Dependent locality");
+    assert_eq!(address.postal_code(), "1000");
+    assert_eq!(address.sorting_code(), "Sorting code");
+    assert_eq!(address.address_line1(), "Line 1");
+    assert_eq!(address.address_line2(), "Line 2");
+    assert_eq!(address.address_line3(), "Line 3");
+    assert_eq!(address.organization(), "Organization");
+    assert_eq!(address.given_name(), "Jane");
+    assert_eq!(address.additional_name(), "Alex");
+    assert_eq!(address.family_name(), "Van Placeholder");
+    assert_eq!(address.locale(), "nl-BE");
+
     let json = serde_json::to_value(&address).unwrap();
     assert_eq!(json.as_object().unwrap().len(), 14);
     assert_eq!(serde_json::from_value::<Address>(json).unwrap(), address);

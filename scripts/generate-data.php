@@ -173,6 +173,14 @@ $updatesInfo = writeGzipJson($outDir . '/subdivision_updates.json.gz', $updateMa
 // -------------------------------------------------------------------------
 // 5. Provenance metadata
 // -------------------------------------------------------------------------
+$tzdataVersion = timezone_version_get();
+if ($tzdataVersion === '0.system' && is_file('/usr/share/zoneinfo/tzdata.zi')) {
+    $firstLine = fgets(fopen('/usr/share/zoneinfo/tzdata.zi', 'r'));
+    if (is_string($firstLine) && preg_match('/^#\s*version\s+(\S+)/', trim($firstLine), $m)) {
+        $tzdataVersion = $m[1];
+    }
+}
+
 $provenance = [
     'generator' => 'scripts/generate-data.php',
     'php' => PHP_VERSION,
@@ -188,6 +196,7 @@ $provenance = [
             'source' => 'Unicode CLDR v48 via commerceguys/addressing v2.4.0',
             'license' => 'Unicode-3.0',
             'timezones_source' => 'IANA Time Zone Database via PHP ' . PHP_VERSION,
+            'timezones_tzdata' => $tzdataVersion,
             'timezones_license' => 'Public Domain',
             'country_count' => count($countriesBase),
             'locale_count' => count($locales),

@@ -409,6 +409,14 @@ async fn json_routes_match_php_fixtures() {
             case.id()
         );
         if let Some(count) = case.0.get("options_count") {
+            // PHP's json_encode([]) encodes an empty PHP array as "[]", recorded in options_json.
+            // Rust returns a consistent JSON object ("{}") for all countries (documented divergence).
+            assert_eq!(
+                case.0.get("options_json").and_then(Value::as_str),
+                Some("[]"),
+                "{}: expected PHP fixture to record empty array JSON shape",
+                case.id()
+            );
             let options = body["options"]
                 .as_object()
                 .unwrap_or_else(|| panic!("{}: expected options object", case.id()));

@@ -564,6 +564,15 @@ $syntheticAddresses = [
         'administrative_area' => 'NY',
         'postal_code' => '10001',
     ],
+    'us_strip_tags_edge' => [
+        'country_code' => 'US',
+        'given_name' => 'left<!-->right',
+        'family_name' => 'head<!--->tail',
+        'address_line1' => '10 <?php > ?>Example<?xml> Lane',
+        'locality' => 'Testville',
+        'administrative_area' => 'NY',
+        'postal_code' => '10001',
+    ],
     'fr_full' => [
         'country_code' => 'FR',
         'given_name' => 'Camille',
@@ -639,6 +648,7 @@ foreach ([
     ['formatter:default:us-partial-separators', 'us_partial_separators', ['html' => false]],
     ['formatter:default:us-xss-html', 'us_xss', ['html' => true]],
     ['formatter:default:us-xss-text', 'us_xss', ['html' => false]],
+    ['formatter:default:us-strip-tags-edge', 'us_strip_tags_edge', ['html' => false]],
     ['formatter:default:jp-latin-text', 'jp_latin', ['html' => false, 'locale' => 'en']],
     ['formatter:default:jp-local-html', 'jp_local', ['html' => true, 'locale' => 'ja']],
     ['formatter:default:jp-local-text', 'jp_local', ['html' => false, 'locale' => 'ja']],

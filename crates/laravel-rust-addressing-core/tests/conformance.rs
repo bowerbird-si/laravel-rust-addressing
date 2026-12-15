@@ -262,6 +262,14 @@ fn address_format_case(case: &Case<'_>) {
         let all = case.result(repository.get_all());
         case.check(json!(all.len()), &case.data["count"]);
         case.check(json!(all.keys().collect::<Vec<_>>()), &case.data["codes"]);
+        for code in ["BE", "US", "JP", "GB"] {
+            assert_eq!(
+                all.get(code),
+                Some(&case.result(repository.get(code))),
+                "{}: format mismatch for {code}",
+                case.id
+            );
+        }
         return;
     }
     let format = case.result(repository.get(case.string("country_code")));
@@ -445,10 +453,18 @@ fn validation_case(case: &Case<'_>) {
         }
         "address_format_constraint" => {
             let mut options = AddressValidationOptions::default();
+            assert!(
+                options.validate_postal_code,
+                "{}: default validate_postal_code must be true",
+                case.id
+            );
             options.field_overrides = case.overrides();
-            options.validate_postal_code = case.data["validate_postal_code"]
+            let validate_postal = case.data["validate_postal_code"]
                 .as_bool()
                 .unwrap_or_else(|| panic!("{}: missing validate_postal_code", case.id));
+            if !validate_postal {
+                options.validate_postal_code = false;
+            }
             let violations = validate_address(
                 &AddressFormatRepository::new(),
                 &SubdivisionRepository::new(),

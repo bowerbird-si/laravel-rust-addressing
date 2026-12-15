@@ -13,6 +13,7 @@
             "source": "Unicode CLDR v48 via commerceguys/addressing v2.4.0",
             "license": "Unicode-3.0",
             "timezones_source": "IANA Time Zone Database via PHP 8.5.12",
+            "timezones_tzdata": "2025b",
             "timezones_license": "Public Domain",
             "country_count": 256,
             "locale_count": 148,

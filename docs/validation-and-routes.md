@@ -83,8 +83,8 @@ struct OrderAddressInput {
 
 The `translations` module provides the upstream English (`en`) and Brazilian Portuguese (`pt-br`)
 validation message templates, substituting `:attribute` and `:type` (for example `state`, `province`,
-`zip`, or `postal code`). Any locale starting with `pt-br` or `pt_BR` (case-insensitive) uses the
-Portuguese messages; all other locales fall back to English.
+`zip`, or `postal code`). A locale whose canonical form is `pt-BR` (such as `pt-br` or `pt_BR`,
+case-insensitive) uses the Portuguese messages; all other locales fall back to English.
 
 ## Core address validation
 
@@ -145,7 +145,8 @@ Returns `200 OK` with keys in the resolved locale's CLDR collation order:
 
 Accepts an optional `?locale=` query parameter. Returns `200 OK` with a pluralized, title-cased
 `label` derived from the country's `administrative_area_type` (defaulting to `"States"` when the
-country has no administrative areas, such as `BE`), the exact path `country_code`, and `options`:
+country has no administrative areas, such as `BE`), the exact path `country_code`, and `options`
+(always a JSON object, `{}` when empty):
 
 ```json
 {

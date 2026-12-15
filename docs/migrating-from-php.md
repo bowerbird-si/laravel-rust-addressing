@@ -1,6 +1,6 @@
 # Migrating from PHP
 
-Map every class, validation rule, route, config key and exception from `galahad/laravel-addressing` 4.0.0 and `commerceguys/addressing` v2.4.0 to Rust.
+Map the ported classes, validation rules, routes, config keys and exceptions from `galahad/laravel-addressing` 4.0.0 and `commerceguys/addressing` v2.4.0 to Rust.
 
 ## Before and after
 
@@ -122,5 +122,17 @@ struct AddressForm {
    code, country, and parent chain properly.
 5. **Locale config source.** `AddressingConfig` reads `APP_LOCALE` and `APP_FALLBACK_LOCALE`
    directly because Laravel for Rust 0.3 has no `locale` field on its built-in app config section.
-6. **Regex engine in `PostalCodeHelper`.** Uses Rust's linear-time `regex` crate (supporting `i`,
-   `m`, `s`, `x` and `u` flags); lookarounds and backreferences are not supported.
+6. **Route names and empty JSON options.** Laravel for Rust 0.3 mounts the JSON handlers without
+   PHP's named route identifiers (`galahad.addressing.*`). When a country has no administrative
+   areas (such as Belgium), Rust returns `"options": {}` (JSON object) rather than PHP's
+   `json_encode([])` (`"options": []`).
+7. **Immutable collections and no macros.** `CountryCollection` and `SubdivisionCollection` expose
+   typed iterators and `to_select_array()` without PHP's mutable `ArrayAccess` collection methods
+   or `Macroable` extensions.
+8. **Embedded data without custom filesystem paths.** Repositories embed the pinned v2.4.0
+   datasets directly without runtime `$definitionPath` overrides, repository interfaces, or raw
+   array value-object constructors.
+9. **Regex engine in `PostalCodeHelper`.** Uses Rust's linear-time `regex` crate (supporting `i`,
+   `m`, `s`, `x` and `u` flags); lookarounds, backreferences, and PCRE's `$`-before-trailing-newline
+   match are not supported, and invalid or unsupported regex rules evaluate as non-matches
+   (including in exclusion rules).

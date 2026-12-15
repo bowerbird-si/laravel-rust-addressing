@@ -184,6 +184,26 @@
             }
         },
         {
+            "id": "formatter:default:us-strip-tags-edge",
+            "formatter": "default",
+            "address": {
+                "country_code": "US",
+                "given_name": "left<!-->right",
+                "family_name": "head<!--->tail",
+                "address_line1": "10 <?php > ?>Example<?xml> Lane",
+                "locality": "Testville",
+                "administrative_area": "NY",
+                "postal_code": "10001"
+            },
+            "options": {
+                "html": false
+            },
+            "expected": {
+                "ok": true,
+                "value": "leftright headtail\n10 Example Lane\nTestville, NY 10001\nUnited States"
+            }
+        },
+        {
             "id": "formatter:default:jp-latin-text",
             "formatter": "default",
             "address": {

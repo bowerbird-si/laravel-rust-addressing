@@ -8,4 +8,21 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ### Added
 
-- The package scaffold.
+- Framework-free `laravel-rust-addressing-core` crate porting `commerceguys/addressing` v2.4.0:
+  256 countries across 148 Unicode CLDR v48 locales, 206 country address formats (including Belgium),
+  549 hierarchical subdivision groups, `SubdivisionUpdater`, `Locale` resolution, `DefaultFormatter`
+  (HTML and plain text), `PostalLabelFormatter` (UPU domestic and international labels), `Zone` /
+  `ZoneTerritory` / `PostalCodeHelper`, and `validate_country` / `validate_address` /
+  `validate_postal_code`.
+- Laravel for Rust 0.3 adapter crate `laravel-rust-addressing` porting `galahad/laravel-addressing`
+  4.0.0: `AddressingServiceProvider`, `AddressingConfig`, injectable `Addressing` service and async
+  helpers, `CountryEntity` / `SubdivisionEntity` / `AdministrativeArea` collections, all 7 validation
+  rules (`CountryRule`, `CountryCodeRule`, `CountryNameRule`, `AdministrativeAreaRule`,
+  `AdministrativeAreaCodeRule`, `AdministrativeAreaNameRule`, `PostalCodeRule`), `en` and `pt-br`
+  validation messages, and both JSON routes (`/{prefix}/countries` and
+  `/{prefix}/countries/{country_code}/administrative-areas`).
+- Reproducible data generator (`scripts/generate-data.php`), embedded gzip-compressed datasets with
+  full `MIT AND CC-BY-4.0 AND Unicode-3.0` licensing (`NOTICE`, `LICENSES/`), and 256 PHP 8.5
+  conformance fixtures.
+- User documentation in `docs/`, landing page metadata (`docs/home.toml`), compiled snippet tests,
+  and runnable `examples/quickstart.rs`.

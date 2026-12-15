@@ -35,7 +35,7 @@ SOFTWARE.
 --------------------------------------------------------------------------------
 commerceguys/addressing v2.4.0 (commit 164051e14fde8e2805096035c83964f36af22e62)
 https://github.com/commerceguys/addressing
-Licence: MIT
+Licence: MIT (also covers subdivision_updates.json.gz)
 
 The MIT License (MIT)
 
@@ -60,8 +60,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 --------------------------------------------------------------------------------
-Address formats and subdivision datasets (address_formats.json.gz, subdivisions.json.gz,
-subdivision_updates.json.gz)
+Address formats and subdivision datasets (address_formats.json.gz, subdivisions.json.gz)
 Upstream source: commerceguys/addressing v2.4.0, initially generated from Google's Address Data
 Service (https://chromium-i18n.appspot.com/ssl-address) and subsequently maintained by
 commerceguys/addressing.
@@ -70,9 +69,9 @@ Copyright 2021 Google LLC. Licensed by Google under the Creative Commons Attribu
 International License (CC-BY-4.0, see LICENSES/CC-BY-4.0.txt,
 https://creativecommons.org/licenses/by/4.0/).
 
-Changes: extracted address format definitions, subdivision hierarchies, and the subdivision
-migration table from commerceguys/addressing v2.4.0 into deterministic gzip-compressed JSON
-tables for embedding in Rust crates.
+Changes: extracted address format definitions and subdivision hierarchies from
+commerceguys/addressing v2.4.0 into deterministic gzip-compressed JSON tables for embedding in
+Rust crates.
 
 --------------------------------------------------------------------------------
 Country names and metadata dataset (countries.json.gz)

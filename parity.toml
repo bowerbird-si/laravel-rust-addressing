@@ -24,7 +24,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 255
+count = 256
 source = "self"
 
 [parity]
@@ -448,4 +448,92 @@ tests = [
     "crates/laravel-rust-addressing/tests/laravel_adapter.rs::config_defaults_match_php_fixture",
     "crates/laravel-rust-addressing/tests/laravel_adapter.rs::disabled_routes_can_be_mounted_manually",
     "conformance/fixtures/laravel.json#laravel:config:defaults",
+]
+
+# =========================================================================
+# Documented divergences and PHP-specific surfaces
+# =========================================================================
+
+[[ability]]
+id = "laravel.rule.postal-code.pattern-type"
+upstream = "Galahad\\LaravelAddressing\\Support\\Validation\\Rules\\PostalCodeRule: v1.4 PatternType::START prefix mode and unanchored regexes"
+status = "diverged"
+core = false
+reason = "Uses commerceguys/addressing v2.4.0 full-match case-insensitive patterns (subdivision pattern overrides country pattern) instead of v1.4 PatternType::START and unanchored matching."
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::postal_code_validation_rule_matches_php_fixtures",
+    "conformance/fixtures/laravel.json#laravel:rule:postal-be-valid-1000",
+]
+
+[[ability]]
+id = "laravel.subdivision-entity.equality"
+upstream = "Galahad\\LaravelAddressing\\Entity\\Subdivision::is(): PHP operator-precedence bug (!$this->getCode() === $subdivision->getCode())"
+status = "diverged"
+core = false
+reason = "Fixes PHP's operator-precedence bug so SubdivisionEntity::is compares subdivision code, country, and parent chain accurately."
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::subdivision_hierarchy_and_fallbacks",
+]
+
+[[ability]]
+id = "laravel.locale-cache"
+upstream = "Galahad\\LaravelAddressing\\LaravelAddressing::country() / countries(): caches first locale per country code"
+status = "diverged"
+core = false
+reason = "Honours the requested per-call locale on every country_in_locale() and countries(Some(locale)) call instead of reusing a single cached locale."
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::addressing_country_lookups_match_php_fixtures",
+]
+
+[[ability]]
+id = "laravel.config.app-locale"
+upstream = "AddressingServiceProvider: reads config('app.locale') and config('app.fallback_locale')"
+status = "diverged"
+core = false
+reason = "Laravel for Rust 0.3 has no locale fields on its built-in app config section, so AddressingConfig reads APP_LOCALE and APP_FALLBACK_LOCALE directly."
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::provider_resolves_facade_and_preserves_locale_order_in_json",
+]
+
+[[ability]]
+id = "laravel.routes.named-and-empty-json"
+upstream = "AddressingServiceProvider named routes (galahad.addressing.*) and empty PHP array JSON encoding (\"options\":[])"
+status = "diverged"
+core = false
+reason = "Laravel for Rust 0.3 mounts handlers without PHP route names, and returns an empty JSON object (\"options\":{}) instead of PHP's \"options\":[] when a country has no administrative areas."
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::json_routes_match_php_fixtures",
+    "conformance/fixtures/laravel.json#laravel:route:admin-areas-be-empty",
+]
+
+[[ability]]
+id = "laravel.collections.mutable-and-macros"
+upstream = "CountryCollection/SubdivisionCollection Illuminate Collection mutators, ArrayAccess and LaravelAddressing Macroable"
+status = "diverged"
+core = false
+reason = "Provides typed immutable Rust collections with iteration and to_select_array() instead of PHP's dynamic Macroable and mutable ArrayAccess collections."
+tests = [
+    "crates/laravel-rust-addressing/tests/laravel_adapter.rs::country_and_subdivision_entities_match_php_fixtures",
+]
+
+[[ability]]
+id = "core.repositories.custom-data-paths"
+upstream = "CountryRepository/SubdivisionRepository filesystem $definitionPath, repository interfaces and public array constructors"
+status = "diverged"
+core = false
+reason = "Embeds the pinned commerceguys/addressing v2.4.0 datasets directly in the crate as gzipped JSON with no runtime filesystem loading or raw array constructors."
+tests = [
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::countries_match_php_fixtures",
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::subdivisions_match_php_fixtures",
+]
+
+[[ability]]
+id = "postal-code.helper.pcre-limits"
+upstream = "CommerceGuys\\Addressing\\PostalCodeHelper::match(): full PCRE engine including lookarounds, backreferences and $-before-newline"
+status = "diverged"
+core = false
+reason = "Uses Rust's linear-time regex crate (supporting i, m, s, x and u flags) without lookarounds, backreferences, or PCRE's $-before-trailing-newline match; invalid or unsupported regex rules evaluate as non-matches."
+tests = [
+    "crates/laravel-rust-addressing-core/src/tests.rs::postal_regex_flags_and_slash_delimiters",
+    "crates/laravel-rust-addressing-core/tests/conformance.rs::zones_match_php_fixtures",
 ]

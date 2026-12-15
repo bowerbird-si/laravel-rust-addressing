@@ -338,6 +338,7 @@ $cases[] = [
     'label' => $beAreasPayload['label'],
     'response_country_code' => $beAreasPayload['country_code'],
     'options_count' => count($beAreasPayload['options']),
+    'options_json' => json_encode($beAreasPayload['options'], JSON_THROW_ON_ERROR),
 ];
 
 $cases[] = [

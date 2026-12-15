@@ -62,7 +62,9 @@ has no predefined subdivisions in `commerceguys/addressing`, while `PostalCodeRu
 country line while cross-border labels add the postal prefix (where required) and bilingual country
 name.
 
-**Setup:** Works with either `laravel-rust-addressing` or `laravel-rust-addressing-core`.
+**Setup:** Shown with `laravel_rust_addressing::core::*`. When depending on
+`laravel-rust-addressing-core` directly without Laravel, replace `laravel_rust_addressing::core`
+with `laravel_rust_addressing_core`.
 
 ```rust
 use laravel_rust_addressing::core::{
@@ -112,7 +114,9 @@ Always set `options.origin_country`; leaving it empty returns `Error::EmptyOrigi
 **Goal:** Assign a shipping tier by checking zones in priority order: Brussels same-day courier,
 Benelux standard, and German VAT (including Austrian exclaves `6691` and `6991`–`6993`).
 
-**Setup:** Works with either `laravel-rust-addressing` or `laravel-rust-addressing-core`.
+**Setup:** Shown with `laravel_rust_addressing::core::*`. When depending on
+`laravel-rust-addressing-core` directly without Laravel, replace `laravel_rust_addressing::core`
+with `laravel_rust_addressing_core`.
 
 ```rust
 use laravel_rust_addressing::core::{Address, Error, Zone, ZoneTerritory};

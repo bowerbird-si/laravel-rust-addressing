@@ -144,7 +144,9 @@ Postal-code rules accept:
 - Comma-separated exact values and numeric ranges (`"6691, 6991:6993"` or `"1000:1299"`), evaluated
   by numeric bounds without allocating an expanded list.
 - Slash-delimited regular expressions (`"/(35|38)[0-9]{3}/"` or `"/ZE[0-9]/i"`), supporting PCRE
-  flags `i`, `m`, `s`, `x` and `u`.
+  flags `i`, `m`, `s`, `x` and `u`. Lookarounds, backreferences, and PCRE's `$`-before-trailing-newline
+  match are not supported, and invalid or unsupported regex rules evaluate as non-matches (including
+  in exclusion rules).
 
 ```rust
 use laravel_rust_addressing::core::{Address, Zone, ZoneTerritory};
