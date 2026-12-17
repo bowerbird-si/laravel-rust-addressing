@@ -9,13 +9,13 @@ Rust port of [`galahad/laravel-addressing`](https://github.com/glhd/laravel-addr
 Look up 256 countries across 148 Unicode CLDR v48 locales, inspect 206 country address formats and
 549 hierarchical subdivision groups, validate addresses and postal codes, match shipping or tax zones,
 and format display addresses or Universal Postal Union shipping labels. Use `laravel-rust-addressing`
-with Laravel for Rust 0.3 or depend on `laravel-rust-addressing-core` directly without a framework.
+with Laravel for Rust 0.4 or depend on `laravel-rust-addressing-core` directly without a framework.
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust-addressing = "0.1"
+laravel-rust-addressing = "0.2"
 ```
 
 ```rust
@@ -128,10 +128,10 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
   always honour the requested locale instead of reusing a single cached locale map.
 - **`SubdivisionEntity::is()`.** Compares subdivision code, country, and parent chain accurately; PHP's
   `Subdivision::is()` has an operator-precedence bug (`! $this->getCode() === $subdivision->getCode()`).
-- **Application locale configuration.** Laravel for Rust 0.3 does not define `app.locale` or
+- **Application locale configuration.** Laravel for Rust 0.4 does not define `app.locale` or
   `app.fallback_locale` on its built-in app config section, so `AddressingConfig` reads `APP_LOCALE`
   and `APP_FALLBACK_LOCALE` directly.
-- **Route names and empty JSON options.** Laravel for Rust 0.3 mounts the JSON handlers without PHP's
+- **Route names and empty JSON options.** Laravel for Rust 0.4 mounts the JSON handlers without PHP's
   named route identifiers (`galahad.addressing.*`), and returns `"options": {}` (JSON object) rather
   than PHP's `json_encode([])` (`"options": []`) when a country has no administrative areas (such as
   Belgium).
@@ -154,14 +154,14 @@ maps the ported PHP classes, rules, routes and exceptions to Rust.
 
 ```toml
 [dependencies]
-laravel-rust-addressing = "0.1"
+laravel-rust-addressing = "0.2"
 ```
 
 For programs without Laravel for Rust, depend on `laravel-rust-addressing-core`:
 
 ```toml
 [dependencies]
-laravel-rust-addressing-core = "0.1"
+laravel-rust-addressing-core = "0.2"
 ```
 
 Register `AddressingServiceProvider` in your application. Configure routes and locales via
@@ -182,7 +182,7 @@ and [Validation and routes](https://github.com/bowerbird-si/laravel-rust-address
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-addressing` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `laravel-rust-addressing` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 | `laravel-rust-addressing-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 

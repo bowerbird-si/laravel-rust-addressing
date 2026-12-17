@@ -1,5 +1,5 @@
 tagline = "Rust port of galahad/laravel-addressing: countries, subdivisions, postal formats, zones and validation"
-lead = "Work with international postal addresses using 256 countries across 148 CLDR v48 locales, 206 country address formats, 549 hierarchical subdivision groups, UPU postal-label formatters, shipping zones, and Laravel for Rust 0.3 validation rules and JSON routes."
+lead = "Work with international postal addresses using 256 countries across 148 CLDR v48 locales, 206 country address formats, 549 hierarchical subdivision groups, UPU postal-label formatters, shipping zones, and Laravel for Rust 0.4 validation rules and JSON routes."
 install = "laravel-rust-addressing = \"0.1\""
 
 [[feature]]
@@ -23,7 +23,7 @@ title = "Shipping and tax zones"
 text = "Match addresses against countries, subdivisions and postal-code lists, numeric ranges or regular expressions without expanding ranges into memory."
 
 [[feature]]
-title = "Laravel for Rust 0.3 adapter"
+title = "Laravel for Rust 0.4 adapter"
 text = "Ships AddressingServiceProvider, seven ValidationRule implementations, English and Brazilian Portuguese messages, and both JSON dropdown routes."
 
 [[example]]
