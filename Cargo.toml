@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT AND CC-BY-4.0 AND Unicode-3.0"
@@ -14,7 +14,7 @@ authors = ["Bowerbird SI"]
 [workspace.dependencies]
 flate2 = "1"
 indexmap = { version = "2", features = ["serde"] }
-laravel-rust = { version = "0.4", default-features = false }
+laravel-rust = { version = "0.5", default-features = false }
 regex = "1"
 serde = { version = "1", features = ["derive"] }
 # 1.0.157 is the first version without RUSTSEC-2026-0649 and RUSTSEC-2026-0650.

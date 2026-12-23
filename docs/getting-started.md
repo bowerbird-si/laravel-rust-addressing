@@ -5,7 +5,7 @@ Install `laravel-rust-addressing` or `laravel-rust-addressing-core`, register th
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024).
-- `laravel-rust` 0.4 when using the Laravel adapter (`laravel-rust-addressing`). The core crate
+- `laravel-rust` 0.5 when using the Laravel adapter (`laravel-rust-addressing`). The core crate
   (`laravel-rust-addressing-core`) has no framework dependency.
 
 ## Install
@@ -14,14 +14,14 @@ Add the adapter crate to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-addressing = "0.2"
+laravel-rust-addressing = "0.3"
 ```
 
 If your application does not use Laravel for Rust, depend on the core crate instead:
 
 ```toml
 [dependencies]
-laravel-rust-addressing-core = "0.2"
+laravel-rust-addressing-core = "0.3"
 ```
 
 ## First lookup and format

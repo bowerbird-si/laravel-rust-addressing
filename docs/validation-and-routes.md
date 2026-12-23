@@ -1,6 +1,6 @@
 # Validation and routes
 
-Validate countries, administrative areas, postal codes and full addresses in Laravel for Rust 0.3, configure locales and messages, and serve the built-in JSON dropdown routes.
+Validate countries, administrative areas, postal codes and full addresses in Laravel for Rust 0.5, configure locales and messages, and serve the built-in JSON dropdown routes.
 
 ## Configuration
 
