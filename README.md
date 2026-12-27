@@ -9,13 +9,13 @@ Rust port of [`galahad/laravel-addressing`](https://github.com/glhd/laravel-addr
 Look up 256 countries across 148 Unicode CLDR v48 locales, inspect 206 country address formats and
 549 hierarchical subdivision groups, validate addresses and postal codes, match shipping or tax zones,
 and format display addresses or Universal Postal Union shipping labels. Use `laravel-rust-addressing`
-with Laravel for Rust 0.5 or depend on `laravel-rust-addressing-core` directly without a framework.
+with Laravel for Rust 0.7 or depend on `laravel-rust-addressing-core` directly without a framework.
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust-addressing = "0.3"
+laravel-rust-addressing = "0.4"
 ```
 
 ```rust
@@ -154,14 +154,14 @@ maps the ported PHP classes, rules, routes and exceptions to Rust.
 
 ```toml
 [dependencies]
-laravel-rust-addressing = "0.3"
+laravel-rust-addressing = "0.4"
 ```
 
 For programs without Laravel for Rust, depend on `laravel-rust-addressing-core`:
 
 ```toml
 [dependencies]
-laravel-rust-addressing-core = "0.3"
+laravel-rust-addressing-core = "0.4"
 ```
 
 Register `AddressingServiceProvider` in your application. Configure routes and locales via
@@ -182,7 +182,7 @@ and [Validation and routes](https://github.com/bowerbird-si/laravel-rust-address
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-addressing` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
+| `laravel-rust-addressing` | `laravel-rust` 0.7 | 0.7.0 | 0.7.0 | 1.99 |
 | `laravel-rust-addressing-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
