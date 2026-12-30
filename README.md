@@ -129,7 +129,7 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 - **`SubdivisionEntity::is()`.** Compares subdivision code, country, and parent chain accurately; PHP's
   `Subdivision::is()` has an operator-precedence bug (`! $this->getCode() === $subdivision->getCode()`).
 - **Application locale configuration.** Laravel supplies the request language and application fallback. Set `ADDRESSING_LOCALE` or `ADDRESSING_FALLBACK_LOCALE` to override either one. An explicit lookup language still wins.
-- **Route names and empty JSON options.** Laravel for Rust 0.4 mounts the JSON handlers without PHP's
+- **Route names and empty JSON options.** The adapter registers the JSON handlers without PHP's
   named route identifiers (`galahad.addressing.*`), and returns `"options": {}` (JSON object) rather
   than PHP's `json_encode([])` (`"options": []`) when a country has no administrative areas (such as
   Belgium).
