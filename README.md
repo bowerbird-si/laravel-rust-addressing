@@ -185,7 +185,7 @@ and [Validation and routes](https://github.com/bowerbird-si/laravel-rust-address
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-31 tests · 256 PHP fixtures (counted by `kit readme`)
+32 tests · 256 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
@@ -230,10 +230,10 @@ All upstream copyright notices and licence texts are preserved in [NOTICE](NOTIC
 ## Status and licence
 
 <!-- kit:licence -->
-Licence: `MIT AND CC-BY-4.0 AND Unicode-3.0`. The [MIT licence](LICENSE) covers the code.
+Licence: `MIT AND CC-BY-4.0 AND Unicode-3.0`. See the [MIT licence](LICENSE).
 
-- `laravel-rust-addressing`: `MIT AND CC-BY-4.0 AND Unicode-3.0`. See [NOTICE](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/crates/laravel-rust-addressing/NOTICE) and [LICENSES/](https://github.com/bowerbird-si/laravel-rust-addressing/tree/main/crates/laravel-rust-addressing/LICENSES/) for bundled data.
-- `laravel-rust-addressing-core`: `MIT AND CC-BY-4.0 AND Unicode-3.0`. See [NOTICE](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/crates/laravel-rust-addressing-core/NOTICE) and [LICENSES/](https://github.com/bowerbird-si/laravel-rust-addressing/tree/main/crates/laravel-rust-addressing-core/LICENSES/) for bundled data.
+- `laravel-rust-addressing`: `MIT AND CC-BY-4.0 AND Unicode-3.0`. See [NOTICE](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/crates/laravel-rust-addressing/NOTICE) and [LICENSES/](https://github.com/bowerbird-si/laravel-rust-addressing/tree/main/crates/laravel-rust-addressing/LICENSES/) for third-party licences.
+- `laravel-rust-addressing-core`: `MIT AND CC-BY-4.0 AND Unicode-3.0`. See [NOTICE](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/crates/laravel-rust-addressing-core/NOTICE) and [LICENSES/](https://github.com/bowerbird-si/laravel-rust-addressing/tree/main/crates/laravel-rust-addressing-core/LICENSES/) for third-party licences.
 <!-- /kit:licence -->
 
 Active maintenance. Dataset attribution is in [NOTICE](NOTICE).
