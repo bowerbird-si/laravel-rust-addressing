@@ -15,7 +15,7 @@ with Laravel for Rust 0.7 or depend on `laravel-rust-addressing-core` directly w
 
 ```toml
 [dependencies]
-laravel-rust-addressing = "0.4"
+laravel-rust-addressing = "0.5"
 ```
 
 ```rust
@@ -128,9 +128,7 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
   always honour the requested locale instead of reusing a single cached locale map.
 - **`SubdivisionEntity::is()`.** Compares subdivision code, country, and parent chain accurately; PHP's
   `Subdivision::is()` has an operator-precedence bug (`! $this->getCode() === $subdivision->getCode()`).
-- **Application locale configuration.** Laravel for Rust 0.4 does not define `app.locale` or
-  `app.fallback_locale` on its built-in app config section, so `AddressingConfig` reads `APP_LOCALE`
-  and `APP_FALLBACK_LOCALE` directly.
+- **Application locale configuration.** Laravel supplies the request language and application fallback. Set `ADDRESSING_LOCALE` or `ADDRESSING_FALLBACK_LOCALE` to override either one. An explicit lookup language still wins.
 - **Route names and empty JSON options.** Laravel for Rust 0.4 mounts the JSON handlers without PHP's
   named route identifiers (`galahad.addressing.*`), and returns `"options": {}` (JSON object) rather
   than PHP's `json_encode([])` (`"options": []`) when a country has no administrative areas (such as
@@ -154,14 +152,14 @@ maps the ported PHP classes, rules, routes and exceptions to Rust.
 
 ```toml
 [dependencies]
-laravel-rust-addressing = "0.4"
+laravel-rust-addressing = "0.5"
 ```
 
 For programs without Laravel for Rust, depend on `laravel-rust-addressing-core`:
 
 ```toml
 [dependencies]
-laravel-rust-addressing-core = "0.4"
+laravel-rust-addressing-core = "0.5"
 ```
 
 Register `AddressingServiceProvider` in your application. Configure routes and locales via
@@ -171,8 +169,8 @@ environment variables or `AddressingConfig`:
 | --- | --- | --- |
 | `routes_enabled` | `ADDRESSING_ROUTES_ENABLED` | `true` |
 | `routes_prefix` | `ADDRESSING_ROUTES_PREFIX` | `"galahad/addressing"` |
-| `locale` | `APP_LOCALE` | `"en"` |
-| `fallback_locale` | `APP_FALLBACK_LOCALE` | `"en"` |
+| `locale` | `ADDRESSING_LOCALE` | Request language |
+| `fallback_locale` | `ADDRESSING_FALLBACK_LOCALE` | Application fallback |
 
 See [Getting started](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/docs/getting-started.md)
 and [Validation and routes](https://github.com/bowerbird-si/laravel-rust-addressing/blob/main/docs/validation-and-routes.md).

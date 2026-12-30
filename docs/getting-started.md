@@ -14,14 +14,14 @@ Add the adapter crate to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust-addressing = "0.4"
+laravel-rust-addressing = "0.5"
 ```
 
 If your application does not use Laravel for Rust, depend on the core crate instead:
 
 ```toml
 [dependencies]
-laravel-rust-addressing-core = "0.4"
+laravel-rust-addressing-core = "0.5"
 ```
 
 ## First lookup and format
@@ -83,8 +83,8 @@ fn configure() -> laravel::foundation::ApplicationBuilder {
 
 This registers:
 
-- `AddressingConfig` (reads `ADDRESSING_ROUTES_ENABLED`, `ADDRESSING_ROUTES_PREFIX`, `APP_LOCALE`
-  and `APP_FALLBACK_LOCALE`).
+- `AddressingConfig` (reads `ADDRESSING_ROUTES_ENABLED`, `ADDRESSING_ROUTES_PREFIX`, `ADDRESSING_LOCALE`
+  and `ADDRESSING_FALLBACK_LOCALE`).
 - The `Addressing` singleton in the service container (injectable via `Inject<Addressing>` or
   resolved via async helpers such as `laravel_rust_addressing::country("BE").await`).
 - The JSON routes `GET /galahad/addressing/countries` and

@@ -120,8 +120,7 @@ struct AddressForm {
 4. **Fixed `SubdivisionEntity::is()`.** PHP's `Subdivision::is()` evaluates
    `! $this->getCode() === $subdivision->getCode()`, which has a precedence bug. Rust compares
    code, country, and parent chain properly.
-5. **Locale config source.** `AddressingConfig` reads `APP_LOCALE` and `APP_FALLBACK_LOCALE`
-   directly because Laravel for Rust 0.3 has no `locale` field on its built-in app config section.
+5. **Locale config source.** Laravel supplies the request language and application fallback. Set `ADDRESSING_LOCALE` or `ADDRESSING_FALLBACK_LOCALE` to override either one. An explicit lookup language still wins.
 6. **Route names and empty JSON options.** Laravel for Rust 0.3 mounts the JSON handlers without
    PHP's named route identifiers (`galahad.addressing.*`). When a country has no administrative
    areas (such as Belgium), Rust returns `"options": {}` (JSON object) rather than PHP's

@@ -10,8 +10,8 @@ Validate countries, administrative areas, postal codes and full addresses in Lar
 | --- | --- | --- | --- |
 | `routes_enabled` | `ADDRESSING_ROUTES_ENABLED` | `true` | Automatically register both JSON routes |
 | `routes_prefix` | `ADDRESSING_ROUTES_PREFIX` | `"galahad/addressing"` | URL prefix for both JSON routes |
-| `locale` | `APP_LOCALE` | `"en"` | Default locale for `Addressing` and validation messages |
-| `fallback_locale` | `APP_FALLBACK_LOCALE` | `"en"` | Fallback locale when `locale` has no country table |
+| `locale` | `ADDRESSING_LOCALE` | Request language | Default locale for `Addressing` and validation messages |
+| `fallback_locale` | `ADDRESSING_FALLBACK_LOCALE` | Application fallback | Fallback locale when `locale` has no country table |
 
 Override settings in code during application setup:
 

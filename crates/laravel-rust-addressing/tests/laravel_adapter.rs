@@ -656,3 +656,39 @@ async fn typed_laravel_input_uses_portuguese_validation_messages() {
         "O campo state não possui uma área administrativa válida."
     );
 }
+
+#[tokio::test]
+async fn request_language_and_package_overrides() -> laravel::Result<()> {
+    for pinned in [false, true] {
+        let mut builder = app_builder().with_config(|config, _| {
+            config.app.locale = "nl".into();
+            config.app.fallback_locale = "fr".into();
+        });
+        if pinned {
+            builder = builder
+                .with_env("ADDRESSING_LOCALE", "en")
+                .with_env("ADDRESSING_FALLBACK_LOCALE", "nl");
+        }
+        let app = builder.create();
+        let service = app.resolve::<Addressing>().await;
+        let default = if pinned { "Belgium" } else { "België" };
+        assert_eq!(service.country_or_fail("BE")?.name(), default);
+        app.scope(async || {
+            laravel::lang::set_locale("fr");
+            let name = if pinned { "Belgium" } else { "Belgique" };
+            assert_eq!(service.country_or_fail("BE").expect("Belgium").name(), name);
+            assert!(service.country_by_name(name).is_some());
+            assert_eq!(
+                service
+                    .country_in_locale("BE", Some("zz"))
+                    .expect("Belgium")
+                    .name(),
+                if pinned { "België" } else { "Belgique" }
+            );
+        })
+        .await;
+        app.scope(async || assert_eq!(service.country_or_fail("BE").expect("Belgium").name(), default))
+            .await;
+    }
+    Ok(())
+}

@@ -6,6 +6,16 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** Addressing now follows Laravel's current language and configured fallback.
+
+### Migration from 0.4
+
+Before, `APP_LOCALE=en` kept country names in English even when a request switched to French.
+After upgrading, that request gets French names. Set `ADDRESSING_LOCALE=en` to keep English
+and `ADDRESSING_FALLBACK_LOCALE=en` to pin the fallback. Explicit lookup languages still win.
+
 ## [0.4.0] - 2026-12-27
 
 Requires `laravel-rust` 0.7 (was 0.5).

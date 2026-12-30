@@ -20,7 +20,7 @@ fn verdict(
     if passes {
         Ok(())
     } else {
-        Err(field.reject(validation_message(addressing.locale(), key, ":attribute", label)))
+        Err(field.reject(validation_message(&addressing.locale(), key, ":attribute", label)))
     }
 }
 

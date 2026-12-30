@@ -39,6 +39,7 @@ pub enum AdapterError {
 #[derive(Clone, Debug)]
 pub struct Addressing {
     locale: String,
+    follow_language: bool,
     countries: CountryRepository,
     formats: AddressFormatRepository,
     subdivisions: SubdivisionRepository,
@@ -62,13 +63,18 @@ impl Addressing {
         Self {
             countries: CountryRepository::with_locales(&locale, fallback_locale),
             locale,
+            follow_language: false,
             formats: AddressFormatRepository::new(),
             subdivisions: SubdivisionRepository::new(),
         }
     }
 
-    pub(crate) fn locale(&self) -> &str {
-        &self.locale
+    pub(crate) fn locale(&self) -> String {
+        if self.follow_language && laravel::context::Context::current().is_some() {
+            laravel::lang::locale()
+        } else {
+            self.locale.clone()
+        }
     }
 
     /// Looks up a code as in `Galahad\LaravelAddressing\LaravelAddressing::country`.
@@ -95,7 +101,7 @@ impl Addressing {
         code: &str,
         locale: Option<&str>,
     ) -> Result<CountryEntity, AdapterError> {
-        let base = match self.countries.get(code, locale) {
+        let base = match self.countries.get(code, Some(locale.unwrap_or(&self.locale()))) {
             Err(core::Error::UnknownCountry(_)) => {
                 return Err(AdapterError::CountryNotFound { code: code.into() });
             }
@@ -114,7 +120,7 @@ impl Addressing {
 
     pub(crate) fn try_countries(&self, locale: Option<&str>) -> Result<CountryCollection, core::Error> {
         self.countries
-            .get_all(locale)?
+            .get_all(Some(locale.unwrap_or(&self.locale())))?
             .into_iter()
             .map(|base| {
                 let format = self.formats.get(base.country_code())?;
@@ -125,7 +131,7 @@ impl Addressing {
 
     /// Looks up a full name as in `Galahad\LaravelAddressing\LaravelAddressing::countryByName`.
     pub fn country_by_name(&self, name: &str) -> Option<CountryEntity> {
-        let countries = self.countries.get_list(None).ok()?;
+        let countries = self.countries.get_list(Some(&self.locale())).ok()?;
         let (code, _) = countries
             .iter()
             .find(|(_, candidate)| candidate.eq_ignore_ascii_case(name))?;
@@ -178,11 +184,29 @@ pub struct AddressingServiceProvider;
 impl ServiceProvider for AddressingServiceProvider {
     fn config(&self, config: &mut laravel::config::Config, env: &laravel::config::Env) {
         config.discover(env!("CARGO_CRATE_NAME"), env);
+        // Resolve inherited values after the application's with_config callbacks.
+        let settings = config.section_mut::<AddressingConfig>();
+        settings.locale = env.get("ADDRESSING_LOCALE").unwrap_or_default();
+        settings.fallback_locale = env.get("ADDRESSING_FALLBACK_LOCALE").unwrap_or_default();
     }
 
     fn register(&self, app: &mut Registrar) {
         let config = app.config().section::<AddressingConfig>().clone();
-        app.instance(Addressing::with_locales(config.locale, config.fallback_locale));
+        let app_config = &app.config().app;
+        let follow = config.locale.is_empty();
+        let locale = if follow {
+            app_config.locale.clone()
+        } else {
+            config.locale
+        };
+        let fallback = if config.fallback_locale.is_empty() {
+            app_config.fallback_locale.clone()
+        } else {
+            config.fallback_locale
+        };
+        let mut service = Addressing::with_locales(locale, fallback);
+        service.follow_language = follow;
+        app.instance(service);
         if config.routes_enabled {
             routes::register_routes(app, &config.routes_prefix);
         }

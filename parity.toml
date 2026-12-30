@@ -490,7 +490,7 @@ id = "laravel.config.app-locale"
 upstream = "AddressingServiceProvider: reads config('app.locale') and config('app.fallback_locale')"
 status = "diverged"
 core = false
-reason = "Laravel for Rust 0.3 has no locale fields on its built-in app config section, so AddressingConfig reads APP_LOCALE and APP_FALLBACK_LOCALE directly."
+reason = "Laravel supplies the request language and application fallback. Set `ADDRESSING_LOCALE` or `ADDRESSING_FALLBACK_LOCALE` to override either one. An explicit lookup language still wins."
 tests = [
     "crates/laravel-rust-addressing/tests/laravel_adapter.rs::provider_resolves_facade_and_preserves_locale_order_in_json",
 ]

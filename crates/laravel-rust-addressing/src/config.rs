@@ -2,8 +2,7 @@ use laravel::config::Section;
 
 /// Settings for `Galahad\LaravelAddressing\Support\AddressingServiceProvider`.
 ///
-/// Laravel for Rust 0.3 has no locale fields in its built-in app section. This section reads
-/// `APP_LOCALE` and `APP_FALLBACK_LOCALE` directly and exposes both for application overrides.
+/// The provider inherits the application languages unless the package overrides them.
 ///
 /// ```
 /// use laravel::Application;
@@ -26,10 +25,10 @@ pub struct AddressingConfig {
     pub routes_prefix: String,
     /// PHP `app.locale`, passed to `Galahad\LaravelAddressing\LaravelAddressing`.
     /// For example, `APP_LOCALE=nl` gives the country name `België`.
-    #[env("APP_LOCALE", default = "en")]
+    #[env("ADDRESSING_LOCALE", default = "en")]
     pub locale: String,
     /// PHP `app.fallback_locale`, passed to `Galahad\LaravelAddressing\LaravelAddressing`.
     /// For example, `APP_FALLBACK_LOCALE=en` uses English country names when the requested locale is unavailable.
-    #[env("APP_FALLBACK_LOCALE", default = "en")]
+    #[env("ADDRESSING_FALLBACK_LOCALE", default = "en")]
     pub fallback_locale: String,
 }
